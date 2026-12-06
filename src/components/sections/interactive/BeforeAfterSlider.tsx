@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef } from 'react';
 import type { MouseEvent, TouchEvent } from 'react';
 import { Sparkles, MoveHorizontal } from 'lucide-react';
 
@@ -33,22 +33,10 @@ const EXAMPLES: ComparisonItem[] = [
 export default function BeforeAfterSlider(): React.JSX.Element {
   const [sliderPos, setSliderPos] = useState(50);
   const [activeTab, setActiveTab] = useState(0);
-  const [containerWidth, setContainerWidth] = useState<number>(800);
   const isDragging = useRef(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
   const current = EXAMPLES[activeTab];
-
-  useEffect(() => {
-    const updateWidth = () => {
-      if (containerRef.current) {
-        setContainerWidth(containerRef.current.clientWidth);
-      }
-    };
-    updateWidth();
-    window.addEventListener('resize', updateWidth);
-    return () => window.removeEventListener('resize', updateWidth);
-  }, [activeTab]);
 
   const handleMove = (clientX: number) => {
     if (!containerRef.current) return;
@@ -119,40 +107,42 @@ export default function BeforeAfterSlider(): React.JSX.Element {
             onMouseLeave={handleMouseUp}
             onMouseMove={handleMouseMove}
             onTouchMove={handleTouchMove}
-            className="relative w-full h-[350px] md:h-[480px] rounded-xl overflow-hidden select-none cursor-ew-resize border border-accent/30 shadow-2xl"
+            className="relative w-full aspect-[4/3] sm:aspect-[16/10] md:h-[480px] rounded-xl overflow-hidden select-none cursor-ew-resize border border-accent/30 shadow-2xl bg-black/40"
           >
-            {/* After Image (Background full width) */}
-            <img
-              src={current.afterImage}
-              alt={`${current.title} - Después (${current.afterLabel})`}
-              loading="lazy"
-              className="absolute inset-0 w-full h-full object-cover"
-            />
+            {/* After Image (Background layer - 100% width & height) */}
+            <div className="absolute inset-0 z-0">
+              <img
+                src={current.afterImage}
+                alt={`${current.title} - Después (${current.afterLabel})`}
+                loading="lazy"
+                className="w-full h-full object-cover object-center pointer-events-none"
+              />
+            </div>
             
-            <div className="absolute top-4 right-4 bg-emerald-500/90 backdrop-blur text-white text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider z-10 shadow border border-emerald-400/30">
+            <div className="absolute top-4 right-4 bg-emerald-500/90 backdrop-blur text-white text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider z-10 shadow border border-emerald-400/30 pointer-events-none">
               DESPUÉS ({current.afterLabel})
             </div>
 
-            {/* Before Image (Clipped overlay) */}
+            {/* Before Image (Foreground layer - exact same dimensions, clipped horizontally) */}
             <div
-              className="absolute inset-y-0 left-0 overflow-hidden"
-              style={{ width: `${sliderPos}%` }}
+              className="absolute inset-0 z-0 overflow-hidden"
+              style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}
             >
               <img
                 src={current.beforeImage}
                 alt={`${current.title} - Antes (${current.beforeLabel})`}
                 loading="lazy"
-                className="absolute inset-0 h-full object-cover max-w-none"
-                style={{ width: `${containerWidth}px` }}
+                className="w-full h-full object-cover object-center pointer-events-none"
               />
-              <div className="absolute top-4 left-4 bg-black/80 backdrop-blur text-amber-400 text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider z-10 border border-amber-400/30">
-                ANTES ({current.beforeLabel})
-              </div>
+            </div>
+
+            <div className="absolute top-4 left-4 bg-black/80 backdrop-blur text-amber-400 text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider z-10 border border-amber-400/30 pointer-events-none">
+              ANTES ({current.beforeLabel})
             </div>
 
             {/* Divider Handle */}
             <div
-              className="absolute inset-y-0 w-1 bg-white shadow-[0_0_10px_rgba(0,0,0,0.5)] cursor-ew-resize z-20"
+              className="absolute inset-y-0 w-1 bg-white shadow-[0_0_10px_rgba(0,0,0,0.5)] cursor-ew-resize z-20 pointer-events-none"
               style={{ left: `${sliderPos}%` }}
             >
               <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-primary-cta text-white flex items-center justify-center shadow-2xl border-2 border-white cursor-grab active:cursor-grabbing">
