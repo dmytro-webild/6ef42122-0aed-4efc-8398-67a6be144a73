@@ -72,6 +72,7 @@ export default function StepBooking(): React.JSX.Element {
       `🚗 *NUEVA RESERVA DE LAVADO 24/7 - LAVA2GC*\n\n` +
       `📋 *Servicio:* ${pkg.toUpperCase()}\n` +
       `🚙 *Vehículo:* ${vehicle === 'turismo' ? 'Turismo / Berlina' : 'SUV / Furgoneta'}\n` +
+      `📍 *Desplazamiento:* desde 5 € según la zona\n` +
       `✨ *Extras:* ${selectedExtras.length > 0 ? selectedExtras.join(', ') : 'Ninguno'}\n` +
       `📍 *Municipio:* ${municipio}\n` +
       `🏠 *Dirección:* ${address || 'A convenir en la zona'}\n` +
@@ -393,6 +394,7 @@ export default function StepBooking(): React.JSX.Element {
                   <div className="p-4 rounded border border-primary-cta/30 bg-primary-cta/5 space-y-2 text-xs md:text-sm">
                     <p className="font-bold text-primary-cta text-base">Resumen de tu Reserva 24/7:</p>
                     <p>• Servicio: <strong className="capitalize">{pkg}</strong> ({vehicle === 'turismo' ? 'Turismo' : 'SUV/Furgoneta'})</p>
+                    <p>• Desplazamiento: <strong>desde 5 € según la zona</strong></p>
                     <p>• Municipio: <strong>{municipio}</strong></p>
                     <p>• Fecha & Hora: <strong>{date} a las {time} ({timeOfDay.toUpperCase()})</strong></p>
                   </div>

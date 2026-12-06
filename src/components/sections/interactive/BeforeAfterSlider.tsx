@@ -7,20 +7,26 @@ interface ComparisonItem {
   category: string;
   beforeImage: string;
   afterImage: string;
+  beforeLabel: string;
+  afterLabel: string;
 }
 
 const EXAMPLES: ComparisonItem[] = [
   {
-    title: "Detallado Exterior & Brillo Cerámico",
-    category: "Exterior Premium",
-    beforeImage: "https://storage.googleapis.com/webild/users/user_3HmIunhUsPJFEwuG291xChkZ9Bs/uploaded-1793438793575-5g1502ii.jpg",
-    afterImage: "https://storage.googleapis.com/webild/users/user_3HmIunhUsPJFEwuG291xChkZ9Bs/uploaded-1793440184722-ch6frzlj.jpg",
+    title: "Detallado Exterior SUV",
+    category: "Par 1: Exterior SUV",
+    beforeImage: "https://img.b2bpic.net/free-photo/image-dirty-car-after-trip-off-road-stands-against-brick-wall-old-part-town_613910-6302.jpg",
+    afterImage: "https://storage.googleapis.com/webild/users/user_3HmIunhUsPJFEwuG291xChkZ9Bs/uploaded-1796573190968-qkykhops.png",
+    beforeLabel: "SUV sucio",
+    afterLabel: "SUV limpio"
   },
   {
-    title: "Limpieza Profunda & Desinfección de Tapicería",
-    category: "Interior Impecable",
-    beforeImage: "https://storage.googleapis.com/webild/users/user_3HmIunhUsPJFEwuG291xChkZ9Bs/uploaded-1793438793583-2hmvmqub.jpg",
-    afterImage: "https://storage.googleapis.com/webild/users/user_3HmIunhUsPJFEwuG291xChkZ9Bs/uploaded-1793438793588-rlhuuzja.jpg",
+    title: "Limpieza Interior Tapicería",
+    category: "Par 2: Interior Tapicería",
+    beforeImage: "http://img.b2bpic.net/free-photo/lateral-view-beautiful-blonde-woman-car_23-2148384915.jpg",
+    afterImage: "https://img.b2bpic.net/free-photo/hand-steering-wheel-sunset-highway-drive-evening-car-travel_169016-68695.jpg",
+    beforeLabel: "Asientos con pelo de perro",
+    afterLabel: "Asientos limpios"
   }
 ];
 
@@ -42,7 +48,7 @@ export default function BeforeAfterSlider(): React.JSX.Element {
     updateWidth();
     window.addEventListener('resize', updateWidth);
     return () => window.removeEventListener('resize', updateWidth);
-  }, []);
+  }, [activeTab]);
 
   const handleMove = (clientX: number) => {
     if (!containerRef.current) return;
@@ -80,7 +86,7 @@ export default function BeforeAfterSlider(): React.JSX.Element {
           </h2>
 
           <p className="text-lg md:text-xl text-balance max-w-3xl opacity-80">
-            Arrastra el selector para comprobar los resultados reales de nuestro detallado profesional a domicilio en Gran Canaria.
+            Arrastra el selector para comprobar los resultados del detallado profesional a domicilio en Gran Canaria.
           </p>
         </div>
 
@@ -89,10 +95,13 @@ export default function BeforeAfterSlider(): React.JSX.Element {
           {EXAMPLES.map((ex, index) => (
             <button
               key={ex.title}
-              onClick={() => setActiveTab(index)}
-              className={`px-4 py-2 rounded text-sm font-semibold transition-all cursor-pointer ${
+              onClick={() => {
+                setActiveTab(index);
+                setSliderPos(50);
+              }}
+              className={`px-5 py-2.5 rounded-lg text-sm font-semibold transition-all cursor-pointer ${
                 activeTab === index
-                  ? 'bg-primary-cta text-white shadow-lg'
+                  ? 'bg-primary-cta text-white shadow-lg ring-2 ring-primary-cta'
                   : 'card border border-accent/30 text-accent hover:text-foreground'
               }`}
             >
@@ -110,17 +119,18 @@ export default function BeforeAfterSlider(): React.JSX.Element {
             onMouseLeave={handleMouseUp}
             onMouseMove={handleMouseMove}
             onTouchMove={handleTouchMove}
-            className="relative w-full h-[350px] md:h-[500px] rounded-xl overflow-hidden select-none cursor-ew-resize border border-accent/30 shadow-2xl"
+            className="relative w-full h-[350px] md:h-[480px] rounded-xl overflow-hidden select-none cursor-ew-resize border border-accent/30 shadow-2xl"
           >
             {/* After Image (Background full width) */}
             <img
               src={current.afterImage}
-              alt="Después del detallado Lava2GC"
+              alt={`${current.title} - Después (${current.afterLabel})`}
+              loading="lazy"
               className="absolute inset-0 w-full h-full object-cover"
             />
             
-            <div className="absolute top-4 right-4 bg-emerald-500/90 backdrop-blur text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider z-10 shadow">
-              DESPUÉS (Impecable)
+            <div className="absolute top-4 right-4 bg-emerald-500/90 backdrop-blur text-white text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider z-10 shadow border border-emerald-400/30">
+              DESPUÉS ({current.afterLabel})
             </div>
 
             {/* Before Image (Clipped overlay) */}
@@ -130,12 +140,13 @@ export default function BeforeAfterSlider(): React.JSX.Element {
             >
               <img
                 src={current.beforeImage}
-                alt="Antes del detallado Lava2GC"
+                alt={`${current.title} - Antes (${current.beforeLabel})`}
+                loading="lazy"
                 className="absolute inset-0 h-full object-cover max-w-none"
                 style={{ width: `${containerWidth}px` }}
               />
-              <div className="absolute top-4 left-4 bg-black/80 backdrop-blur text-amber-400 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider z-10 border border-amber-400/30">
-                ANTES (Sucio)
+              <div className="absolute top-4 left-4 bg-black/80 backdrop-blur text-amber-400 text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider z-10 border border-amber-400/30">
+                ANTES ({current.beforeLabel})
               </div>
             </div>
 
@@ -152,6 +163,11 @@ export default function BeforeAfterSlider(): React.JSX.Element {
 
           <p className="text-center text-xs text-accent mt-3">
             ↔️ Arrastra o desplaza con el dedo a izquierda y derecha para comparar el antes y después.
+          </p>
+
+          {/* Mandatory disclaimer text below slider */}
+          <p className="text-center text-xs text-accent/70 mt-1 italic">
+            Imagen ilustrativa
           </p>
         </div>
 

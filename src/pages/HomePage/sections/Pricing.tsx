@@ -9,7 +9,7 @@ export default function PricingSection(): React.JSX.Element {
         <PricingHighlightedCards
           tag="Transparencia 24/7"
           title="Tarifas y Precios"
-          description="Servicios premium de lavado de coches a domicilio a tarifas competitivas."
+          description="Servicios premium de lavado de coches a domicilio a tarifas competitivas. Desplazamiento desde 5 € según la zona."
           plans={[
             {
               tag: "Esencial",

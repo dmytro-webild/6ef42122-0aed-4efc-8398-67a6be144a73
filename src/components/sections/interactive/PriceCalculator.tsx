@@ -21,6 +21,7 @@ export default function PriceCalculator(): React.JSX.Element {
   };
 
   const vehicleExtra = vehicleType === 'suv' ? 10 : 0;
+  const displacementPrice = 5;
 
   const extraPrices = {
     pet: 20,
@@ -29,7 +30,7 @@ export default function PriceCalculator(): React.JSX.Element {
     upholstery: 30,
   };
 
-  const total = packagePrices[pkg] + vehicleExtra + Object.entries(extras).reduce((acc, [key, val]) => {
+  const total = packagePrices[pkg] + vehicleExtra + displacementPrice + Object.entries(extras).reduce((acc, [key, val]) => {
     return acc + (val ? extraPrices[key as keyof typeof extraPrices] : 0);
   }, 0);
 
@@ -41,6 +42,7 @@ export default function PriceCalculator(): React.JSX.Element {
     `Hola Lava2GC, quisiera reservar con este presupuesto calculado:\n` +
     `• Vehículo: ${vehicleType === 'turismo' ? 'Turismo / Berlina' : 'SUV / Furgoneta (+10 €)'}\n` +
     `• Paquete: ${pkg.toUpperCase()} (${packagePrices[pkg]} €)\n` +
+    `• Desplazamiento: desde ${displacementPrice} € según la zona\n` +
     `• Extras: ${Object.entries(extras).filter(([, v]) => v).map(([k]) => k).join(', ') || 'Ninguno'}\n` +
     `• Total estimado: desde ${total} €\n` +
     `¿Podemos confirmar fecha y hora?`
@@ -244,15 +246,15 @@ export default function PriceCalculator(): React.JSX.Element {
                   <span>Tipo de vehículo:</span>
                   <span className="font-semibold text-foreground capitalize">{vehicleType} (+{vehicleExtra} €)</span>
                 </div>
+                <div className="flex justify-between font-semibold text-primary-cta">
+                  <span>Desplazamiento a domicilio:</span>
+                  <span>desde {displacementPrice} €</span>
+                </div>
                 <div className="flex justify-between">
                   <span>Extras incluidos:</span>
                   <span className="font-semibold text-foreground">
                     {Object.values(extras).filter(Boolean).length} opcionales
                   </span>
-                </div>
-                <div className="flex justify-between text-emerald-400 font-medium pt-1">
-                  <span>Desplazamiento a domicilio:</span>
-                  <span>100% GRATIS</span>
                 </div>
               </div>
             </div>
