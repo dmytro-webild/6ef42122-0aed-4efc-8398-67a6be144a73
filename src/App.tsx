@@ -7,6 +7,12 @@ export default function App() {
     <Routes>
       <Route element={<Layout />}>
         <Route path="/" element={<HomePage />} />
+        <Route path="/maspalomas" element={<HomePage />} />
+        <Route path="/las-palmas" element={<HomePage />} />
+        <Route path="/telde" element={<HomePage />} />
+        <Route path="/mogan" element={<HomePage />} />
+        <Route path="/arucas" element={<HomePage />} />
+        <Route path="*" element={<HomePage />} />
       </Route>
     </Routes>
   );
