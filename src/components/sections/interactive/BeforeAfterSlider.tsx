@@ -15,15 +15,15 @@ const EXAMPLES: ComparisonItem[] = [
   {
     title: "Detallado Exterior SUV",
     category: "Par 1: Exterior SUV",
-    beforeImage: "https://img.b2bpic.net/free-photo/image-dirty-car-after-trip-off-road-stands-against-brick-wall-old-part-town_613910-6302.jpg",
-    afterImage: "https://storage.googleapis.com/webild/users/user_3HmIunhUsPJFEwuG291xChkZ9Bs/uploaded-1796573190968-qkykhops.png",
+    beforeImage: "https://storage.googleapis.com/webild/users/user_3HmIunhUsPJFEwuG291xChkZ9Bs/uploaded-1796573643450-12lcimqh.png",
+    afterImage: "https://storage.googleapis.com/webild/users/user_3HmIunhUsPJFEwuG291xChkZ9Bs/uploaded-1796573643452-h686cr4h.png",
     beforeLabel: "SUV sucio",
     afterLabel: "SUV limpio"
   },
   {
     title: "Limpieza Interior Tapicería",
     category: "Par 2: Interior Tapicería",
-    beforeImage: "http://img.b2bpic.net/free-photo/lateral-view-beautiful-blonde-woman-car_23-2148384915.jpg",
+    beforeImage: "https://img.b2bpic.net/free-photo/lateral-view-beautiful-blonde-woman-car_23-2148384915.jpg",
     afterImage: "https://img.b2bpic.net/free-photo/hand-steering-wheel-sunset-highway-drive-evening-car-travel_169016-68695.jpg",
     beforeLabel: "Asientos con pelo de perro",
     afterLabel: "Asientos limpios"
