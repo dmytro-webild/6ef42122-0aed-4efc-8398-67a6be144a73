@@ -1,22 +1,152 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Inter+Tight:ital,wght@0,100..900;1,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Inter+Tight:ital,wght@0,100..900;1,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Lava2GC</title>
-      <meta property="og:title" content="Lava2GC" />
-      <meta name="twitter:title" content="Lava2GC" />
-      <meta name="description" content="En Lava2 cuidamos tu vehículo como si fuera nuestro. Ofrecemos un servicio de lavado y detailing a domicilio cómodo, puntual y de alta calidad: acudimos a tu casa, oficina o la ubicación que prefieras y dejamos tu coche impecable sin que tengas que moverte.  Utilizamos productos profesionales y técnicas adecuadas para cada superficie, cuidando tanto la carrocería como el interior del vehículo. Desde el lavado exterior y la limpieza de llantas hasta el aspirado, la limpieza del habitáculo y el acabado de cristales, nos ocupamos de cada detalle.  Nuestro objetivo es devolverle a tu coche su mejor aspecto, protegiendo su pintura y manteniendo un interior limpio, fresco y confortable." />
-      <meta property="og:description" content="En Lava2 cuidamos tu vehículo como si fuera nuestro. Ofrecemos un servicio de lavado y detailing a domicilio cómodo, puntual y de alta calidad: acudimos a tu casa, oficina o la ubicación que prefieras y dejamos tu coche impecable sin que tengas que moverte.  Utilizamos productos profesionales y técnicas adecuadas para cada superficie, cuidando tanto la carrocería como el interior del vehículo. Desde el lavado exterior y la limpieza de llantas hasta el aspirado, la limpieza del habitáculo y el acabado de cristales, nos ocupamos de cada detalle.  Nuestro objetivo es devolverle a tu coche su mejor aspecto, protegiendo su pintura y manteniendo un interior limpio, fresco y confortable." />
-      <meta name="twitter:description" content="En Lava2 cuidamos tu vehículo como si fuera nuestro. Ofrecemos un servicio de lavado y detailing a domicilio cómodo, puntual y de alta calidad: acudimos a tu casa, oficina o la ubicación que prefieras y dejamos tu coche impecable sin que tengas que moverte.  Utilizamos productos profesionales y técnicas adecuadas para cada superficie, cuidando tanto la carrocería como el interior del vehículo. Desde el lavado exterior y la limpieza de llantas hasta el aspirado, la limpieza del habitáculo y el acabado de cristales, nos ocupamos de cada detalle.  Nuestro objetivo es devolverle a tu coche su mejor aspecto, protegiendo su pintura y manteniendo un interior limpio, fresco y confortable." />
-      <link rel="icon" type="image/png" href="/favicon.png" />
+    <title>Lavado de coches a domicilio 24h en Gran Canaria | Lava2GC</title>
+    <meta name="description" content="Lavado y detailing de coches a domicilio 24h, 7 días, en toda Gran Canaria. Desde 20 €. Reserva por WhatsApp: +34 656 474 532." />
+    <meta name="keywords" content="lavado de coches a domicilio Gran Canaria, car wash Gran Canaria 24h, detailing Maspalomas, lavado coches Las Palmas, detailing Telde, limpieza tapiceria coche Mogan" />
+    
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://lava2.org/" />
+    <meta property="og:title" content="Lavado de coches a domicilio 24h en Gran Canaria | Lava2GC" />
+    <meta property="og:description" content="Lavado y detailing de coches a domicilio 24h, 7 días, en toda Gran Canaria. Desde 20 €. Reserva por WhatsApp: +34 656 474 532." />
+    <meta property="og:image" content="https://storage.googleapis.com/webild/users/user_3HmIunhUsPJFEwuG291xChkZ9Bs/uploaded-1793440184722-ch6frzlj.jpg" />
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Lavado de coches a domicilio 24h en Gran Canaria | Lava2GC" />
+    <meta name="twitter:description" content="Lavado y detailing de coches a domicilio 24h, 7 días, en toda Gran Canaria. Desde 20 €. Reserva por WhatsApp: +34 656 474 532." />
+
+    <!-- Hreflang -->
+    <link rel="alternate" hreflang="es" href="https://lava2.org/" />
+    <link rel="alternate" hreflang="en" href="https://lava2.org/?lang=en" />
+    <link rel="alternate" hreflang="de" href="https://lava2.org/?lang=de" />
+    <link rel="alternate" hreflang="x-default" href="https://lava2.org/" />
+    <link rel="canonical" href="https://lava2.org/" />
+
+    <link rel="icon" type="image/png" href="/favicon.png" />
+
+    <!-- Schema.org AutoWash & LocalBusiness JSON-LD -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "AutoWash",
+      "name": "Lava2GC - Lavado de coches a domicilio 24/7",
+      "image": "https://storage.googleapis.com/webild/users/user_3HmIunhUsPJFEwuG291xChkZ9Bs/uploaded-1793440184722-ch6frzlj.jpg",
+      "@id": "https://lava2.org/",
+      "url": "https://lava2.org/",
+      "telephone": "+34656474532",
+      "priceRange": "€20 - €120",
+      "address": {
+        "@type": "PostalAddress",
+        "addressRegion": "Gran Canaria",
+        "addressCountry": "ES"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 27.95,
+        "longitude": -15.58
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ],
+        "opens": "00:00",
+        "closes": "23:59"
+      },
+      "areaServed": {
+        "@type": "AdministrativeArea",
+        "name": "Gran Canaria"
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.9",
+        "reviewCount": "128"
+      }
+    }
+    </script>
+
+    <!-- Schema.org FAQPage -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Trabajáis 24h?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí, 7 días a la semana, incluidos festivos en toda Gran Canaria."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿A qué zonas llegáis?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A toda la isla de Gran Canaria: Las Palmas, Maspalomas, Telde, Mogán, Arucas, Vecindario, Gáldar, Agüimes, Santa Brígida, Teror."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Necesitáis agua o electricidad?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No, llevamos todo lo necesario con nuestro equipo 100% autónomo."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuánto tarda?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Desde 2 horas, según el nivel de suciedad y el paquete seleccionado."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Formas de pago?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Efectivo o Bizum."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Podéis lavarlo en el parking de mi hotel u oficina?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí, acudimos a tu casa, oficina u hotel."
+          }
+        }
+      ]
+    }
+    </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Prerendered HTML content for Google SEO -->
+      <header aria-label="Navegación principal Lava2GC">
+        <h1>Lavado de coches a domicilio en Gran Canaria, 24h, 7 días</h1>
+        <p>Vamos a tu casa, oficina u hotel, de día o de noche. Tú no te mueves, tu coche queda impecable.</p>
+        <p>Teléfono y WhatsApp 24/7: +34 656 474 532. Cobertura completa en Las Palmas, Maspalomas, Telde, Mogán, Arucas y toda la isla.</p>
+      </header>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
