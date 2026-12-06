@@ -30,7 +30,7 @@ const SERVICES: ServiceItem[] = [
     title: "Limpieza Profunda Interior",
     icon: Briefcase,
     shortDesc: "Aspirado minucioso, limpieza de plásticos, cristales y tratamiento de tapicería.",
-    imageSrc: "https://storage.googleapis.com/webild/users/user_3HmIunhUsPJFEwuG291xChkZ9Bs/uploaded-1793438793583-2hmvmqub.jpg",
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3HmIunhUsPJFEwuG291xChkZ9Bs/uploaded-1793438793583-2hmvmqub.jpg?_wi=2",
     includes: [
       "Aspirado profundo de moqueta, alfombrillas y maletero",
       "Limpieza y nutrición de plásticos, salpicadero y consola",
@@ -44,7 +44,7 @@ const SERVICES: ServiceItem[] = [
     title: "Tratamiento de Ozono & Olores",
     icon: Wind,
     shortDesc: "Elimina virus, bacterias, ácaros y malos olores (humo, mascotas, humedad).",
-    imageSrc: "https://storage.googleapis.com/webild/users/user_3HmIunhUsPJFEwuG291xChkZ9Bs/uploaded-1793438793588-rlhuuzja.jpg",
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3HmIunhUsPJFEwuG291xChkZ9Bs/uploaded-1793438793588-rlhuuzja.jpg?_wi=2",
     includes: [
       "Generador industrial de ozono de alta potencia",
       "Eliminación permanente de olor a tabaco o humedad",
