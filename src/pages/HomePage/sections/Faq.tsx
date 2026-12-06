@@ -13,6 +13,10 @@ const FAQ_ITEMS: FaqItem[] = [
     answer: "Sí, trabajamos las 24 horas del día, los 7 días de la semana, incluidos domingos y festivos en toda Gran Canaria."
   },
   {
+    question: "¿Cobráis el desplazamiento?",
+    answer: "Sí, desde 5 € según la zona de Gran Canaria."
+  },
+  {
     question: "¿A qué zonas llegáis?",
     answer: "Llegamos a toda la isla de Gran Canaria: Las Palmas, Maspalomas, Telde, Mogán, Arucas, Vecindario, Gáldar, Agüimes, Santa Brígida, Teror y municipios circundantes."
   },
@@ -26,7 +30,7 @@ const FAQ_ITEMS: FaqItem[] = [
   },
   {
     question: "¿Qué formas de pago aceptáis?",
-    answer: "Aceptamos pago cómodo en efectivo o mediante Bizum una vez finalizado el trabajo y comprobada tu total satisfacción."
+    answer: "Efectivo o Bizum al terminar el servicio."
   },
   {
     question: "¿Podéis lavarlo en el parking de mi hotel u oficina?",

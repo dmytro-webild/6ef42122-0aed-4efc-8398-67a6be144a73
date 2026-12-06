@@ -274,7 +274,7 @@ export default function GranCanariaMap(): React.JSX.Element {
               <div className="space-y-3 border-t border-accent/20 pt-4 text-sm text-foreground/90">
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-primary-cta shrink-0" />
-                  <span>Sin coste adicional por desplazamiento</span>
+                  <span>Desplazamiento a domicilio desde 5 € según la zona</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-primary-cta shrink-0" />

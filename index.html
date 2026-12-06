@@ -76,6 +76,68 @@
         "@type": "AggregateRating",
         "ratingValue": "4.9",
         "reviewCount": "128"
+      },
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Servicios y Tarifas de Lavado 24/7",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Paquete Esencial",
+              "description": "Lavado exterior a mano, llantas y cristales."
+            },
+            "priceSpecification": {
+              "@type": "PriceSpecification",
+              "price": "20.00",
+              "priceCurrency": "EUR",
+              "description": "desde 20 €"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Paquete Estándar",
+              "description": "Interior + exterior, aspirado completo y plásticos."
+            },
+            "priceSpecification": {
+              "@type": "PriceSpecification",
+              "price": "50.00",
+              "priceCurrency": "EUR",
+              "description": "desde 50 €"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Paquete Completo",
+              "description": "Detallado integral profundo interior y exterior completo."
+            },
+            "priceSpecification": {
+              "@type": "PriceSpecification",
+              "price": "60.00",
+              "priceCurrency": "EUR",
+              "description": "desde 60 €"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Desplazamiento a Domicilio",
+              "description": "Desplazamiento según la zona de Gran Canaria."
+            },
+            "priceSpecification": {
+              "@type": "PriceSpecification",
+              "price": "5.00",
+              "priceCurrency": "EUR",
+              "description": "desde 5 €"
+            }
+          }
+        ]
       }
     }
     </script>
@@ -92,6 +154,14 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Sí, 7 días a la semana, incluidos festivos en toda Gran Canaria."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cobráis el desplazamiento?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí, desde 5 € según la zona de Gran Canaria."
           }
         },
         {
@@ -123,7 +193,7 @@
           "name": "¿Formas de pago?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Efectivo o Bizum."
+            "text": "Efectivo o Bizum al terminar el servicio."
           }
         },
         {
@@ -146,6 +216,29 @@
         <p>Vamos a tu casa, oficina u hotel, de día o de noche. Tú no te mueves, tu coche queda impecable.</p>
         <p>Teléfono y WhatsApp 24/7: +34 656 474 532. Cobertura completa en Las Palmas, Maspalomas, Telde, Mogán, Arucas y toda la isla.</p>
       </header>
+
+      <section aria-label="Tarifas y Precios Prerenderizados">
+        <h2>Tarifas y Precios de Lavado a Domicilio</h2>
+        <ul>
+          <li><strong>Paquete Esencial:</strong> desde 20 € (Lavado exterior a mano, llantas y cristales)</li>
+          <li><strong>Paquete Estándar:</strong> desde 50 € (Interior + exterior, aspirado completo y plásticos)</li>
+          <li><strong>Paquete Completo:</strong> desde 60 € (Detallado integral profundo interior y exterior)</li>
+          <li><strong>Suplemento SUV / Furgoneta:</strong> +10 €</li>
+          <li><strong>Coste de Desplazamiento:</strong> desde 5 € según la zona de Gran Canaria</li>
+          <li><strong>Extras opcionales:</strong> Eliminación pelo de mascota (desde 20 €), Tratamiento de Ozono & Olores (desde 15 €), Cera Cerámica (+25 €), Limpieza tapicería (+30 €)</li>
+          <li><strong>Formas de pago:</strong> Efectivo o Bizum al terminar el servicio</li>
+        </ul>
+      </section>
+
+      <section aria-label="Servicios Principales">
+        <h2>Servicios de Detallado 24/7 en Gran Canaria</h2>
+        <ul>
+          <li><strong>Detallado exterior:</strong> Lavado a mano con champú pH neutro, encerado cerámico y pulido de pintura.</li>
+          <li><strong>Detallado interior:</strong> Aspirado minucioso, nutrición de plásticos, salpicadero, consola y cristales.</li>
+          <li><strong>Limpieza interior profunda:</strong> Inyección-extracción en asientos y tapicería, eliminación de manchas difíciles.</li>
+          <li><strong>Tratamiento de Ozono & Olores:</strong> Eliminamos malos olores de tabaco, mascotas y humedad.</li>
+        </ul>
+      </section>
     </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

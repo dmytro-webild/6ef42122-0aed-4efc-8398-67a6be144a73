@@ -1,7 +1,6 @@
 import { Star, ExternalLink } from "lucide-react";
 import Button from "@/components/ui/Button";
 import TextAnimation from "@/components/ui/TextAnimation";
-import ImageOrVideo from "@/components/ui/ImageOrVideo";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 
 type Testimonial = {
@@ -12,7 +11,9 @@ type Testimonial = {
   date?: string;
   googleVerified?: boolean;
   googleMapsUrl?: string;
-} & ({ imageSrc: string; videoSrc?: never } | { videoSrc: string; imageSrc?: never });
+  imageSrc?: string;
+  videoSrc?: string;
+};
 
 const GoogleIcon = () => (
   <svg className="size-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
@@ -38,6 +39,8 @@ const GoogleIcon = () => (
 const TestimonialCard = ({ testimonial }: { testimonial: Testimonial }) => {
   const rating = testimonial.rating ?? 5;
   const mapsUrl = testimonial.googleMapsUrl || "https://www.google.com/maps/search/?api=1&query=LAVA2GC";
+  const initial = testimonial.name ? testimonial.name.trim().charAt(0).toUpperCase() : "L";
+  const showRole = testimonial.role && testimonial.role !== "Reseña verificada en Google Maps";
 
   return (
     <a
@@ -67,14 +70,14 @@ const TestimonialCard = ({ testimonial }: { testimonial: Testimonial }) => {
 
       <div className="flex items-center justify-between gap-3 pt-3 border-t border-border/40">
         <div className="flex items-center gap-3 min-w-0">
-          <ImageOrVideo
-            imageSrc={testimonial.imageSrc}
-            videoSrc={testimonial.videoSrc}
-            className="size-10 md:size-11 2xl:size-12 rounded-full object-cover shrink-0"
-          />
+          <div className="size-10 md:size-11 2xl:size-12 rounded-full bg-primary-cta/20 text-primary-cta border border-primary-cta/40 flex items-center justify-center font-bold text-lg shrink-0 shadow-inner">
+            {initial}
+          </div>
           <div className="flex flex-col min-w-0">
             <span className="text-base text-foreground font-semibold leading-snug truncate group-hover:text-primary transition-colors">{testimonial.name}</span>
-            <span className="text-sm text-foreground/75 leading-snug truncate">{testimonial.role}</span>
+            {showRole && (
+              <span className="text-sm text-foreground/75 leading-snug truncate">{testimonial.role}</span>
+            )}
           </div>
         </div>
         {testimonial.date && (
