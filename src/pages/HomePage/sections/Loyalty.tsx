@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
-import { Award, Check, Sparkles, Gift } from 'lucide-react';
+import { Award, Check, Sparkles } from 'lucide-react';
 import { useLanguage } from '@/lib/i18n';
 
 export default function LoyaltySection(): React.JSX.Element {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   // 10 stamps state
   const [stamps, setStamps] = useState<boolean[]>([
     true, true, true, true, true, true, true, true, true, true
@@ -17,38 +17,35 @@ export default function LoyaltySection(): React.JSX.Element {
     setStamps(updated);
   };
 
+  const title = language === 'en'
+    ? "Your 11th wash free after 10 washes"
+    : language === 'de'
+    ? "Ihre 11. Wäsche gratis nach 10 Wäschen"
+    : "Tu 11.º lavado gratis tras 10 lavados";
+
   return (
-    <div id="loyalty" data-section="loyalty" className="py-20 bg-background text-foreground relative">
+    <div id="loyalty" data-section="loyalty" className="py-20 bg-black text-white relative border-b border-white/10">
       <div className="w-content-width mx-auto flex flex-col gap-8">
         
         {/* Header */}
         <div className="flex flex-col items-center text-center gap-3">
-          <div className="px-3 py-1 text-sm card rounded flex items-center gap-2 border border-amber-500/40 text-amber-400">
-            <Gift className="w-4 h-4" />
-            <span className="font-semibold font-mono">Programa Club Lava2GC</span>
-          </div>
-
-          <h2 className="text-4xl md:text-6xl font-bold tracking-tight text-balance">
-            {t.loyaltyTitle}
+          <h2 className="text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight text-balance">
+            {title}
           </h2>
-
-          <p className="text-lg md:text-xl text-balance max-w-3xl opacity-80">
-            {t.loyaltySub}
-          </p>
         </div>
 
         {/* Digital Loyalty Card Container */}
         <div className="max-w-3xl mx-auto w-full">
-          <div className="card rounded-2xl p-6 md:p-10 border-2 border-amber-500/30 bg-gradient-to-br from-card via-card to-amber-950/20 shadow-2xl relative overflow-hidden">
+          <div className="bg-[#0f1015] rounded-2xl p-6 md:p-10 border-2 border-emerald-500/40 shadow-2xl relative overflow-hidden">
             
             {/* Card Background Branding */}
             <div className="flex justify-between items-start mb-8">
               <div>
-                <span className="text-xs uppercase font-bold text-amber-400 tracking-wider">Tarjeta de Cliente VIP</span>
-                <h3 className="text-2xl md:text-3xl font-black text-foreground">LAVA2GC 24/7</h3>
-                <p className="text-xs text-accent mt-1">Gran Canaria • Lavado a Domicilio</p>
+                <span className="text-xs uppercase font-bold text-emerald-400 tracking-wider">Tarjeta de Cliente VIP</span>
+                <h3 className="text-2xl md:text-3xl font-black text-white">LAVA2 24/7</h3>
+                <p className="text-xs text-gray-400 mt-1">Gran Canaria • Mobile Detailing</p>
               </div>
-              <div className="px-3 py-1 bg-amber-500/20 text-amber-300 rounded-full text-xs font-bold border border-amber-500/40 flex items-center gap-1.5">
+              <div className="px-3 py-1 bg-emerald-500/20 text-emerald-300 rounded-full text-xs font-bold border border-emerald-500/40 flex items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>{filledCount} / 10 Sellos</span>
               </div>

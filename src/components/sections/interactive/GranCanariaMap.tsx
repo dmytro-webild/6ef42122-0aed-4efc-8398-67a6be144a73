@@ -28,7 +28,7 @@ interface LeafletInstance {
 }
 
 export default function GranCanariaMap(): React.JSX.Element {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [selectedZone, setSelectedZone] = useState<Zone>(ZONES[0]);
   const [searchQuery, setSearchQuery] = useState('');
   const [searchResult, setSearchResult] = useState<string | null>(null);
@@ -36,8 +36,25 @@ export default function GranCanariaMap(): React.JSX.Element {
   const mapContainerRef = useRef<HTMLDivElement>(null);
   const mapInstanceRef = useRef<LeafletInstance | null>(null);
 
+  const title = language === 'en'
+    ? "We cover all of Gran Canaria"
+    : language === 'de'
+    ? "Wir decken ganz Gran Canaria ab"
+    : "Cubrimos toda Gran Canaria";
+
+  const subtitle = language === 'en'
+    ? "We bring the wash and detailing to wherever your car is, anywhere on the island."
+    : language === 'de'
+    ? "Wir bringen Wäsche und Detailing dorthin, wo Ihr Auto steht, überall auf der Insel."
+    : "Llevamos el lavado y detailing a donde esté tu coche, en cualquier punto de la isla.";
+
+  const travelNotice = language === 'en'
+    ? "Travel fee from €5, depending on the area."
+    : language === 'de'
+    ? "Anfahrtsgebühr ab 5 €, je nach Gebiet."
+    : "Tarifa de desplazamiento desde 5 €, según la zona.";
+
   useEffect(() => {
-    // Load Leaflet dynamically if not loaded
     const loadLeaflet = async () => {
       if (!(window as unknown as Record<string, unknown>).L) {
         if (!document.getElementById('leaflet-css')) {
@@ -77,7 +94,6 @@ export default function GranCanariaMap(): React.JSX.Element {
         };
       };
 
-      // Center on Gran Canaria
       const map = L.map(mapContainerRef.current, {
         center: [27.95, -15.58],
         zoom: 10,
@@ -85,21 +101,20 @@ export default function GranCanariaMap(): React.JSX.Element {
       });
 
       L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors | Lava2GC',
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors | LAVA2',
         maxZoom: 18,
       }).addTo(map);
 
-      // Add markers
       ZONES.forEach((zone) => {
         const marker = L.marker([zone.lat, zone.lng]).addTo(map);
         marker.bindPopup(`
           <div style="text-align: center; font-family: sans-serif; padding: 4px;">
             <strong style="color: #106EFB; font-size: 14px;">${zone.name}</strong>
             <p style="margin: 4px 0; font-size: 12px; color: #333;">🟢 Disponible 24/7</p>
-            <a href="https://wa.me/34656474532?text=Hola%20Lava2GC,%20quiero%20reservar%20un%20lavado%20a%20domicilio%20en%20${encodeURIComponent(zone.name)}" 
+            <a href="https://wa.me/34656474532?text=Hola%20LAVA2,%20quiero%20reservar%20un%20lavado%20a%20domicilio%20en%20${encodeURIComponent(zone.name)}" 
                target="_blank" 
                style="display: inline-block; background: #106EFB; color: white; padding: 4px 10px; border-radius: 4px; text-decoration: none; font-size: 11px; font-weight: bold; margin-top: 4px;">
-               Reservar 24/7 por WhatsApp
+               Reservar por WhatsApp
             </a>
           </div>
         `);
@@ -159,7 +174,7 @@ export default function GranCanariaMap(): React.JSX.Element {
                 };
               };
               L.marker([latitude, longitude]).addTo(mapInstanceRef.current)
-                .bindPopup('<b>Tu Ubicación</b><br>🟢 Cobertura Lava2GC 24/7 Activa')
+                .bindPopup('<b>Tu Ubicación</b><br>🟢 Cobertura LAVA2 24/7 Activa')
                 .openPopup();
             }
           }
@@ -175,91 +190,91 @@ export default function GranCanariaMap(): React.JSX.Element {
     }
   };
 
-  const currentWaUrl = `https://wa.me/34656474532?text=Hola%20Lava2GC,%20quisiera%20reservar%20un%20lavado%20a%20domicilio%20en%20${encodeURIComponent(selectedZone.name)}`;
+  const currentWaUrl = `https://wa.me/34656474532?text=Hola%20LAVA2,%20quisiera%20reservar%20un%20lavado%20a%20domicilio%20en%20${encodeURIComponent(selectedZone.name)}`;
 
   return (
-    <section id="mapa" data-section="mapa" className="py-20 bg-background text-foreground relative">
-      <div className="w-content-width mx-auto flex flex-col gap-8">
+    <section id="zonas" data-section="zonas" className="relative bg-background py-[var(--section-space)] text-foreground border-b border-border/40">
+      <div className="mx-auto flex w-[var(--container)] flex-col gap-[clamp(2rem,4vw,3rem)]">
         
-        {/* Header */}
+        {/* Section Header */}
         <div className="flex flex-col items-center text-center gap-3">
-          <div className="px-3 py-1 text-sm card rounded flex items-center gap-2 border border-emerald-500/30">
-            <span className="relative flex h-2.5 w-2.5">
+          <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1.5 font-mono text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-emerald-400">
+            <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
             </span>
-            <span className="font-semibold text-emerald-400">{t.mapAvailableBadge}</span>
+            <span>{travelNotice}</span>
           </div>
 
-          <h2 className="text-4xl md:text-6xl font-bold tracking-tight text-balance">
-            {t.mapTitle}
+          <h2 className="text-[length:var(--text-h1)] font-heading tracking-[-0.04em] text-balance text-foreground">
+            {title}
           </h2>
 
-          <p className="text-lg md:text-xl text-balance max-w-3xl opacity-80">
-            {t.mapSub}
+          <p className="max-w-2xl text-[length:var(--text-body-lg)] text-muted-foreground text-balance">
+            {subtitle}
           </p>
         </div>
 
         {/* Search Bar & Location controls */}
-        <div className="card rounded p-4 md:p-6 flex flex-col md:flex-row gap-3 items-center justify-between shadow-lg">
+        <div className="card p-[clamp(1rem,2vw,1.5rem)] flex flex-col md:flex-row gap-3 items-center justify-between shadow-lg">
           <form onSubmit={handleSearch} className="flex-1 flex flex-col md:flex-row gap-2 w-full">
             <div className="relative flex-1">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-accent" />
+              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={t.mapSearchPlaceholder}
-                className="w-full pl-10 pr-4 py-3 bg-background border border-accent/40 rounded focus:outline-none focus:border-primary-cta text-foreground placeholder:text-accent/70 text-sm md:text-base"
+                className="w-full pl-10 pr-4 py-3 bg-muted/50 border border-border rounded-md text-foreground placeholder:text-muted-foreground text-[length:var(--text-body)] focus:outline-none focus:ring-1 focus:ring-primary-cta"
               />
             </div>
             <button
               type="submit"
-              className="primary-button px-6 py-3 rounded text-white font-medium flex items-center justify-center gap-2 cursor-pointer hover:opacity-90 transition-opacity"
+              className="btn-primary min-h-[2.875rem] px-6 rounded-md font-mono text-[0.6875rem] font-semibold uppercase tracking-[var(--label-tracking)] flex items-center justify-center gap-2 cursor-pointer"
             >
-              <Search className="w-4 h-4" />
-              <span>{t.mapSearchBtn}</span>
+              <Search className="w-3.5 h-3.5" />
+              <span className="btn-label">{t.mapSearchBtn}</span>
             </button>
           </form>
 
           <button
             onClick={handleUseLocation}
             disabled={isLocating}
-            className="secondary-button px-5 py-3 rounded font-medium flex items-center gap-2 cursor-pointer w-full md:w-auto justify-center hover:opacity-90 transition-opacity"
+            className="btn-secondary min-h-[2.875rem] px-5 rounded-md font-mono text-[0.6875rem] font-semibold uppercase tracking-[var(--label-tracking)] flex items-center gap-2 cursor-pointer w-full md:w-auto justify-center"
           >
-            <Navigation className={`w-4 h-4 text-primary-cta ${isLocating ? 'animate-spin' : ''}`} />
-            <span>{isLocating ? "Localizando..." : t.mapLocationBtn}</span>
+            <Navigation className={`w-3.5 h-3.5 text-primary-cta ${isLocating ? 'animate-spin' : ''}`} />
+            <span className="btn-label">{isLocating ? "Localizando..." : t.mapLocationBtn}</span>
           </button>
         </div>
 
         {/* Search status result banner */}
         {searchResult && (
-          <div className="p-4 rounded bg-emerald-500/10 border border-emerald-500/40 text-emerald-300 flex items-center gap-3 animate-in fade-in duration-300">
-            <CheckCircle2 className="w-5 h-5 shrink-0 text-emerald-400" />
-            <p className="text-sm md:text-base font-medium">{searchResult}</p>
+          <div className="p-4 rounded-md bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 flex items-center gap-3 animate-in fade-in duration-300 font-mono text-[length:var(--text-small)]">
+            <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-400" />
+            <p>{searchResult}</p>
           </div>
         )}
 
         {/* Interactive Map Layout Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {/* Left Column: Map Container */}
-          <div className="lg:col-span-2 card rounded overflow-hidden relative min-h-[400px] md:min-h-[500px] border border-accent/20 shadow-xl">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-[var(--gap)]">
+          {/* Map Box */}
+          <div className="lg:col-span-7 xl:col-span-8 card overflow-hidden relative min-h-[400px] md:min-h-[500px]">
             <div ref={mapContainerRef} className="w-full h-full min-h-[400px] md:min-h-[500px] z-0" />
           </div>
 
-          {/* Right Column: Zone info & direct WhatsApp Booking */}
-          <div className="card rounded p-6 flex flex-col justify-between gap-6 border border-primary-cta/30 relative bg-card">
+          {/* Zone Details Box */}
+          <div className="lg:col-span-5 xl:col-span-4 card p-[clamp(1.25rem,2.5vw,2rem)] flex flex-col justify-between gap-6 relative">
             <div>
-              <div className="flex items-center gap-2 text-primary-cta text-sm font-semibold mb-2">
-                <Sparkles className="w-4 h-4" />
+              <div className="flex items-center gap-2 text-primary-cta font-mono text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] mb-2">
+                <Sparkles className="w-3.5 h-3.5" />
                 <span>Zona Seleccionada</span>
               </div>
               
-              <h3 className="text-2xl font-bold mb-2 text-foreground">
+              <h3 className="text-[length:var(--text-h3)] font-heading font-medium tracking-tight mb-2 text-foreground">
                 {selectedZone.name}
               </h3>
               
-              <div className="flex items-center gap-2 text-emerald-400 text-sm font-semibold mb-4">
+              <div className="flex items-center gap-2 text-emerald-400 font-mono text-xs font-semibold mb-4">
                 <span className="relative flex h-2 w-2">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
@@ -267,29 +282,29 @@ export default function GranCanariaMap(): React.JSX.Element {
                 <span>Servicio Móvil 24/7 Disponible</span>
               </div>
 
-              <p className="text-base text-accent leading-relaxed mb-6">
+              <p className="text-[length:var(--text-body)] text-muted-foreground leading-relaxed mb-6">
                 {selectedZone.desc}
               </p>
 
-              <div className="space-y-3 border-t border-accent/20 pt-4 text-sm text-foreground/90">
-                <div className="flex items-center gap-2">
+              <div className="space-y-3 border-t border-border/60 pt-4 text-[length:var(--text-small)] text-foreground/90">
+                <div className="flex items-center gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-primary-cta shrink-0" />
                   <span>Desplazamiento a domicilio desde 5 € según la zona</span>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-primary-cta shrink-0" />
                   <span>Llegada estimada en 30-60 minutos</span>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-primary-cta shrink-0" />
                   <span>Agua y electricidad propias (100% Autónomo)</span>
                 </div>
               </div>
             </div>
 
-            {/* Municipalities Quick Pill Selector */}
+            {/* Municipalities Quick Selector */}
             <div>
-              <p className="text-xs font-semibold text-accent uppercase tracking-wider mb-2">
+              <p className="font-mono text-[0.6875rem] font-semibold uppercase tracking-[var(--label-tracking)] text-muted-foreground mb-2">
                 Municipios Principales
               </p>
               <div className="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto pr-1">
@@ -302,10 +317,10 @@ export default function GranCanariaMap(): React.JSX.Element {
                         mapInstanceRef.current.setView([zone.lat, zone.lng], 13);
                       }
                     }}
-                    className={`px-2.5 py-1 text-xs rounded transition-all cursor-pointer ${
+                    className={`px-2.5 py-1 text-[0.75rem] font-mono rounded transition-colors cursor-pointer ${
                       selectedZone.name === zone.name
-                        ? 'bg-primary-cta text-white font-semibold shadow'
-                        : 'bg-background hover:bg-accent/20 text-foreground/80 border border-accent/30'
+                        ? 'bg-primary-cta text-white font-semibold'
+                        : 'bg-muted/60 text-muted-foreground hover:bg-muted hover:text-foreground border border-border/50'
                     }`}
                   >
                     {zone.name.split(' / ')[0]}
@@ -319,10 +334,10 @@ export default function GranCanariaMap(): React.JSX.Element {
               href={currentWaUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="primary-button w-full py-3.5 px-4 rounded text-white font-bold flex items-center justify-center gap-2 shadow-lg hover:scale-[1.02] transition-transform"
+              className="btn-primary w-full min-h-[3rem] rounded-md font-mono text-[0.6875rem] font-semibold uppercase tracking-[var(--label-tracking)] flex items-center justify-center gap-2 shadow-lg"
             >
-              <MessageCircle className="w-5 h-5 fill-white text-primary-cta" />
-              <span>{t.mapReserveZone}</span>
+              <MessageCircle className="w-4 h-4 fill-current text-white shrink-0" />
+              <span className="btn-label">{t.mapReserveZone}</span>
             </a>
           </div>
         </div>

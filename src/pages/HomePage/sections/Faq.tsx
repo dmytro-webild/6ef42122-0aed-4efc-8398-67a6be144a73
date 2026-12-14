@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Search, ChevronDown, HelpCircle, MessageCircle } from 'lucide-react';
+import { Search, ChevronDown, MessageCircle } from 'lucide-react';
 import { useLanguage } from '@/lib/i18n';
 
 interface FaqItem {
@@ -9,49 +9,33 @@ interface FaqItem {
 
 const FAQ_ITEMS: FaqItem[] = [
   {
-    question: "¿Trabajáis 24h?",
-    answer: "Sí, trabajamos las 24 horas del día, los 7 días de la semana, incluidos domingos y festivos en toda Gran Canaria."
+    question: "¿Qué zonas cubrís?",
+    answer: "Llegamos a toda la isla de Gran Canaria: Las Palmas, Maspalomas, Telde, Mogán, Arucas, Vecindario, Gáldar, Agüimes, Santa Brígida, Teror y todos los demás municipios."
   },
   {
-    question: "¿Cobráis el desplazamiento?",
-    answer: "Sí, desde 5 € según la zona de Gran Canaria."
+    question: "¿Cuándo estáis disponibles?",
+    answer: "Estamos disponibles las 24 horas del día, los 7 días de la semana (24/7), incluidos domingos y festivos."
   },
   {
-    question: "¿A qué zonas llegáis?",
-    answer: "Llegamos a toda la isla de Gran Canaria: Las Palmas, Maspalomas, Telde, Mogán, Arucas, Vecindario, Gáldar, Agüimes, Santa Brígida, Teror y municipios circundantes."
+    question: "¿Cuánto dura el servicio?",
+    answer: "Los servicios duran desde 2 horas, dependiendo del paquete contratado (Esencial, Estándar o Completo) y del estado del vehículo."
   },
   {
-    question: "¿Necesitáis agua o electricidad?",
-    answer: "No, no necesitamos ni agua ni electricidad de tu casa o garaje. Acudimos con nuestro vehículo 100% autónomo equipado con depósito de agua limpia y generador propio."
+    question: "¿Necesito aportar agua o electricidad?",
+    answer: "No, acudimos con nuestra unidad móvil 100% autónoma equipada con depósito de agua propia y generador eléctrico. No tienes que aportar nada."
   },
   {
-    question: "¿Cuánto tarda el servicio?",
-    answer: "El tiempo estimado es desde 2 horas, dependiendo del nivel de suciedad y del paquete contratado (exterior, interior o detallado completo)."
+    question: "¿Hay algún suplemento?",
+    answer: "Los vehículos tipo SUV, todoterreno o furgoneta tienen un suplemento de +10 € por su tamaño. El desplazamiento es desde 5 € según la zona."
   },
   {
-    question: "¿Qué formas de pago aceptáis?",
-    answer: "Efectivo o Bizum al terminar el servicio."
-  },
-  {
-    question: "¿Podéis lavarlo en el parking de mi hotel u oficina?",
-    answer: "Sí, nos desplazamos al parking privado o público de tu hotel, oficina o puesto de trabajo sin molestias."
-  },
-  {
-    question: "¿Os desplazáis a mi domicilio?",
-    answer: "Sí, somos un servicio 100% móvil y nos desplazamos hasta la puerta de tu domicilio en cualquier momento."
-  },
-  {
-    question: "¿Cuál es el suplemento para SUVs o todoterrenos?",
-    answer: "Los vehículos grandes tipo SUV, todoterreno o furgoneta tienen un pequeño suplemento de solo +10 € debido a su mayor superficie."
-  },
-  {
-    question: "¿Cómo puedo reservar un servicio?",
-    answer: "Puedes reservar directamente por WhatsApp en el +34 656 474 532 o usando el formulario de reserva 24/7 en nuestra web."
+    question: "¿Cómo puedo pagar?",
+    answer: "Puedes pagar cómodamente en efectivo o a través de Bizum al finalizar el servicio."
   }
 ];
 
 export default function FaqSection(): React.JSX.Element {
-  const { t } = useLanguage();
+  const { language } = useLanguage();
   const [openIndex, setOpenIndex] = useState<number | null>(0);
   const [search, setSearch] = useState('');
 
@@ -64,35 +48,32 @@ export default function FaqSection(): React.JSX.Element {
     setOpenIndex(openIndex === index ? null : index);
   };
 
+  const title = language === 'en'
+    ? "Frequently asked questions"
+    : language === 'de'
+    ? "Häufig gestellte Fragen"
+    : "Preguntas frecuentes";
+
   return (
-    <div id="faq" data-section="faq" className="py-20 bg-background text-foreground relative">
+    <div id="faq" data-section="faq" className="py-20 bg-black text-white relative border-b border-white/10">
       <div className="w-content-width mx-auto flex flex-col gap-8">
         
         {/* Header */}
         <div className="flex flex-col items-center text-center gap-3">
-          <div className="px-3 py-1 text-sm card rounded flex items-center gap-2 border border-primary-cta/40">
-            <HelpCircle className="w-4 h-4 text-primary-cta" />
-            <span className="font-semibold text-primary-cta font-mono">Resuelve tus Dudas 24/7</span>
-          </div>
-
-          <h2 className="text-4xl md:text-6xl font-bold tracking-tight text-balance">
-            {t.faqTitle}
+          <h2 className="text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight text-balance">
+            {title}
           </h2>
-
-          <p className="text-lg md:text-xl text-balance max-w-3xl opacity-80">
-            {t.faqSub}
-          </p>
         </div>
 
         {/* Live Search Input */}
         <div className="max-w-xl mx-auto w-full relative">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-accent" />
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder={t.faqSearchPlaceholder}
-            className="w-full pl-12 pr-4 py-3.5 bg-card border border-accent/40 rounded-xl focus:outline-none focus:border-primary-cta text-foreground placeholder:text-accent/70 text-sm md:text-base shadow-lg"
+            placeholder={language === 'en' ? "Search a question..." : "Buscar una pregunta..."}
+            className="w-full pl-12 pr-4 py-3.5 bg-[#0f1015] border border-white/15 rounded-xl focus:outline-none focus:border-emerald-500 text-white placeholder:text-gray-500 text-sm md:text-base shadow-lg"
           />
         </div>
 
@@ -104,24 +85,24 @@ export default function FaqSection(): React.JSX.Element {
               return (
                 <div
                   key={faq.question}
-                  className={`card rounded-xl border transition-all overflow-hidden ${
-                    isOpen ? 'border-primary-cta/60 shadow-lg' : 'border-accent/20 hover:border-accent/50'
+                  className={`bg-[#0f1015] rounded-xl border transition-all overflow-hidden ${
+                    isOpen ? 'border-emerald-500/80 shadow-lg' : 'border-white/10 hover:border-white/30'
                   }`}
                 >
                   <button
                     onClick={() => toggleFaq(index)}
                     className="w-full p-5 text-left flex justify-between items-center gap-4 cursor-pointer"
                   >
-                    <h3 className="text-base md:text-lg font-bold text-foreground">
+                    <h3 className="text-base md:text-lg font-bold text-white">
                       {faq.question}
                     </h3>
-                    <ChevronDown className={`w-5 h-5 text-primary-cta shrink-0 transition-transform duration-300 ${
+                    <ChevronDown className={`w-5 h-5 text-emerald-400 shrink-0 transition-transform duration-300 ${
                       isOpen ? 'rotate-180' : ''
                     }`} />
                   </button>
 
                   {isOpen && (
-                    <div className="px-5 pb-5 pt-1 text-sm md:text-base text-accent leading-relaxed border-t border-accent/10 animate-in fade-in duration-200">
+                    <div className="px-5 pb-5 pt-1 text-sm md:text-base text-gray-300 leading-relaxed border-t border-white/10 animate-in fade-in duration-200">
                       {faq.answer}
                     </div>
                   )}
@@ -129,20 +110,20 @@ export default function FaqSection(): React.JSX.Element {
               );
             })
           ) : (
-            <p className="text-center text-accent py-6">No se encontraron preguntas que coincidan con la búsqueda.</p>
+            <p className="text-center text-gray-400 py-6">No se encontraron preguntas que coincidan con la búsqueda.</p>
           )}
         </div>
 
         {/* Direct WhatsApp Call to Action */}
         <div className="text-center mt-6">
-          <p className="text-sm text-accent mb-3">¿Tienes otra pregunta sobre el servicio en Gran Canaria?</p>
+          <p className="text-sm text-gray-400 mb-3">¿Tienes otra pregunta sobre el servicio en Gran Canaria?</p>
           <a
-            href="https://wa.me/34656474532?text=Hola%20Lava2GC,%20tengo%20una%20pregunta%20sobre%20el%20lavado%20a%20domicilio"
+            href="https://wa.me/34656474532?text=Hola%20LAVA2,%20tengo%20una%20pregunta%20sobre%20el%20lavado%20a%20domicilio"
             target="_blank"
             rel="noopener noreferrer"
-            className="secondary-button px-6 py-3 rounded text-sm font-bold inline-flex items-center gap-2 cursor-pointer"
+            className="bg-emerald-500 hover:bg-emerald-600 text-white px-6 py-3 rounded-full text-sm font-bold inline-flex items-center gap-2 cursor-pointer shadow-lg transition-transform hover:scale-105"
           >
-            <MessageCircle className="w-4 h-4 text-emerald-400" />
+            <MessageCircle className="w-4 h-4 fill-white text-emerald-500" />
             <span>Consultar por WhatsApp 24/7</span>
           </a>
         </div>

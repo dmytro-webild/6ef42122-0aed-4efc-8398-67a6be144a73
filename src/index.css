@@ -1,13 +1,20 @@
-@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400..600&family=Geist+Mono:wght@400;600&family=Roboto:wght@400;500;700&display=swap');
 @import "tailwindcss";
 @import "./styles/masks.css";
 @import "./styles/animations.css";
 
+@theme {
+  --breakpoint-lg: 55rem;
+}
+
 :root {
-  /* @colorThemes/lightTheme/grayNavyBlue */
+  /* Site Theme Palette */
   --background: #000000;
   --card: #0c0c0c;
   --foreground: #ffffff;
+  --card-foreground: #ffffff;
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
   --primary-cta: #106EFB;
   --primary-cta-text: #ffffff;
   --secondary-cta: #000000;
@@ -15,24 +22,59 @@
   --accent: #535353;
   --background-accent: #106EFB;
 
-  /* @layout/border-radius/rounded */
-  --radius: 1rem;
+  --primary: var(--primary-cta);
+  --primary-foreground: var(--primary-cta-text);
+  --secondary: var(--secondary-cta);
+  --secondary-foreground: var(--secondary-cta-text);
+  --muted: #141414;
+  --muted-foreground: #8e8e93;
+  --accent-foreground: #ffffff;
+  --deep: #050505;
+  --deep-foreground: #ffffff;
+  --border: rgba(255, 255, 255, 0.12);
+  --input: rgba(255, 255, 255, 0.15);
+  --ring: var(--primary-cta);
 
-  /* @layout/content-width/medium */
-  --width-content-width: clamp(40rem, 72.5vw, 100rem);
+  /* Reference Typography */
+  --font-heading: "Geist", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-body: "Geist", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-label: "Geist Mono", ui-monospace, Menlo, monospace;
+  --heading-weight: 400;
+  --heading-tracking: -0.04em;
+  --heading-leading: 1;
+  --text-display: clamp(3.625rem, 3.06rem + 2.32vw, 5.25rem);
+  --text-h1: clamp(2.5rem, 1.8rem + 2.857vw, 4.375rem);
+  --text-h2: clamp(1.875rem, 1.457rem + 1.714vw, 3rem);
+  --text-h3: clamp(1.5rem, 1.256rem + 1vw, 2.156rem);
+  --text-body-lg: clamp(1.125rem, 1.009rem + 0.476vw, 1.4375rem);
+  --text-body: clamp(1rem, 0.953rem + 0.19vw, 1.125rem);
+  --text-small: clamp(0.875rem, 0.851rem + 0.095vw, 0.9375rem);
+  --text-label: 0.8125rem;
+  --label-tracking: 0.18em;
+  --label-case: uppercase;
 
-  /* @utilities/masks */
-  --vw-1_5: 1.5vw;
-  --width-x-padding-mask-fade: 5vw;
+  /* Reference Container & Spacing */
+  --gutter: clamp(1.25rem, 0.3625rem + 3.646vw, 3.5rem);
+  --max-w: 1280px;
+  --container: min(100% - 2 * var(--gutter), var(--max-w));
+  --width-content-width: min(100% - 2 * var(--gutter), var(--max-w));
+  --section-space: clamp(5rem, 4.6rem + 1.1vw, 5.625rem);
+  --gap: clamp(1.25rem, 1.11rem + 0.57vw, 1.625rem);
+  --grid-columns: 12;
 
-  /* @layout/carousel */
-  --width-carousel-padding: calc((100vw - var(--width-content-width)) / 2 + 1px - 1rem);
-  --width-carousel-padding-controls: calc((100vw - var(--width-content-width)) / 2 + 1px);
-  --width-carousel-item-2: calc(var(--width-content-width) / 2 - var(--vw-1_5) / 2);
-  --width-carousel-item-3: calc(var(--width-content-width) / 3 - var(--vw-1_5) / 3 * 2);
-  --width-carousel-item-4: calc(var(--width-content-width) / 4 - var(--vw-1_5) / 4 * 3);
+  --radius: 0.5rem;
+  --radius-card: 1.5rem;
+  --radius-button: 0.5rem;
+  --radius-image: 0.75rem;
 
-  /* @typography/text-sizing/medium */
+  --ease-out: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-in-out: cubic-bezier(0.52, 0, 0, 1);
+  --dur-fast: 0.3s;
+  --dur-base: 0.7s;
+  --dur-slow: 1.2s;
+  --reveal-distance: 2rem;
+
+  /* Additional sizing compatibility */
   --text-2xs: clamp(0.465rem, 0.62vw, 0.62rem);
   --text-xs: clamp(0.54rem, 0.72vw, 0.72rem);
   --text-sm: clamp(0.615rem, 0.82vw, 0.82rem);
@@ -49,83 +91,40 @@
   --text-9xl: clamp(5.25rem, 7vw, 7rem);
 }
 
-/* @typography/text-sizing/medium (mobile) */
-@media (max-width: 768px) {
-  :root {
-    --text-2xs: 2.5vw;
-    --text-xs: 2.75vw;
-    --text-sm: 3vw;
-    --text-base: 3.25vw;
-    --text-lg: 3.5vw;
-    --text-xl: 4.25vw;
-    --text-2xl: 5vw;
-    --text-3xl: 6vw;
-    --text-4xl: 7vw;
-    --text-5xl: 7.5vw;
-    --text-6xl: 8.5vw;
-    --text-7xl: 10vw;
-    --text-8xl: 12vw;
-    --text-9xl: 14vw;
-    --width-content-width: 80vw;
-    --width-carousel-padding: calc((100vw - var(--width-content-width)) / 2 + 1px - 1rem);
-    --width-carousel-padding-controls: calc((100vw - var(--width-content-width)) / 2 + 1px);
-    --width-carousel-item-2: var(--width-content-width);
-    --width-carousel-item-3: var(--width-content-width);
-    --width-carousel-item-4: var(--width-content-width);
-  }
-}
-
 @theme inline {
-  /* Colors */
   --color-background: var(--background);
-  --color-card: var(--card);
   --color-foreground: var(--foreground);
-  --color-primary-cta: var(--primary-cta);
-  --color-primary-cta-text: var(--primary-cta-text);
-  --color-secondary-cta: var(--secondary-cta);
-  --color-secondary-cta-text: var(--secondary-cta-text);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
-  --color-background-accent: var(--background-accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-deep: var(--deep);
+  --color-deep-foreground: var(--deep-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
 
-  /* Fonts */
-  --font-sans: 'Roboto', sans-serif;
-  --font-tight: "Inter Tight", sans-serif;
-  --font-mono: monospace;
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-label);
 
-  /* Border Radius */
-  --radius: var(--radius);
-  --radius-lg: var(--radius);
-  --radius-md: calc(var(--radius) - 2px);
   --radius-sm: calc(var(--radius) - 4px);
-
-  /* Width */
-  --width-content-width: var(--width-content-width);
-  --width-carousel-padding: var(--width-carousel-padding);
-  --width-carousel-padding-controls: var(--width-carousel-padding-controls);
-  --width-carousel-item-2: var(--width-carousel-item-2);
-  --width-carousel-item-3: var(--width-carousel-item-3);
-  --width-carousel-item-4: var(--width-carousel-item-4);
-
-  /* Typography */
-  --text-2xs: var(--text-2xs);
-  --text-xs: var(--text-xs);
-  --text-sm: var(--text-sm);
-  --text-base: var(--text-base);
-  --text-lg: var(--text-lg);
-  --text-xl: var(--text-xl);
-  --text-2xl: var(--text-2xl);
-  --text-3xl: var(--text-3xl);
-  --text-4xl: var(--text-4xl);
-  --text-5xl: var(--text-5xl);
-  --text-6xl: var(--text-6xl);
-  --text-7xl: var(--text-7xl);
-  --text-8xl: var(--text-8xl);
-  --text-9xl: var(--text-9xl);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
 }
 
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 1) rgba(255, 255, 255, 0);
+  scrollbar-color: rgba(255, 255, 255, 0.3) rgba(0, 0, 0, 0);
+  border-color: var(--border);
 }
 
 html {
@@ -137,11 +136,11 @@ body {
   margin: 0;
   background-color: var(--background);
   color: var(--foreground);
-  font-family: 'Roboto', sans-serif;
+  font-family: var(--font-body);
+  font-weight: 400;
+  letter-spacing: -0.01em;
   position: relative;
   min-height: 100vh;
-  overscroll-behavior: none;
-  overscroll-behavior-y: none;
 }
 
 h1,
@@ -150,27 +149,100 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: 'Roboto', sans-serif;
+  font-family: var(--font-heading);
+  font-weight: var(--heading-weight);
+  letter-spacing: var(--heading-tracking);
+  line-height: var(--heading-leading);
 }
 
-/* Default card/button styles. Template theme.css imports come after this file
-   in template routes, so template-specific styles win there. */
+@layer components {
+  .btn-primary,
+  .primary-button {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.625rem;
+    padding: 0.5rem min(1.458vw, 2.333rem);
+    border-radius: var(--radius-button);
+    font-family: var(--font-label);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.1125rem;
+    text-align: center;
+    text-transform: var(--label-case);
+    white-space: nowrap;
+    cursor: pointer;
+    background-color: var(--primary-cta);
+    color: var(--primary-cta-text);
+    transition:
+      color var(--dur-fast) cubic-bezier(0.39, 0.575, 0.565, 1),
+      background-color var(--dur-fast) cubic-bezier(0.39, 0.575, 0.565, 1);
+  }
 
-.card {
-  background: var(--color-card);
-  box-shadow: color-mix(in srgb, var(--color-primary-cta) 5%, transparent) 0px 0.706592px 0.706592px -0.666667px, color-mix(in srgb, var(--color-primary-cta) 3%, transparent) 0px 1.80656px 1.80656px -1.33333px, color-mix(in srgb, var(--color-primary-cta) 2%, transparent) 0px 3.62176px 3.62176px -2px, color-mix(in srgb, var(--color-primary-cta) 2%, transparent) 0px 6.8656px 6.8656px -2.66667px, color-mix(in srgb, var(--color-primary-cta) 2%, transparent) 0px 13.6468px 13.6468px -3.33333px, color-mix(in srgb, var(--color-primary-cta) 2%, transparent) 0px 30px 30px -4px;
-}
+  .btn-primary::before,
+  .primary-button::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: -1px;
+    width: calc(100% + 2px);
+    height: calc(100% + 2px);
+    z-index: -1;
+    background: #0056d6;
+    clip-path: inset(100% 0 0 0);
+    transition: clip-path var(--dur-base) var(--ease-out);
+  }
 
-.primary-button {
-  background: linear-gradient(180deg, color-mix(in srgb, var(--color-primary-cta) 80%, var(--color-background)) 0%, var(--color-primary-cta) 50%);
-  box-shadow: inset 0 1px 0 0 color-mix(in srgb, var(--color-background) 25%, transparent);
-}
+  .btn-primary:hover::before,
+  .primary-button:hover::before {
+    clip-path: inset(0 0 0 0);
+  }
 
-.secondary-button {
-  /* WEBILD_SECONDARY_BUTTON */
-  /* @buttons/secondary-button-styles/glass */
-  backdrop-filter: blur(8px);
-  background: linear-gradient(to bottom right, color-mix(in srgb, var(--color-secondary-cta) 80%, transparent), var(--color-secondary-cta));
-  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-  border: 1px solid var(--color-secondary-cta);
+  .btn-secondary,
+  .secondary-button {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.625rem;
+    padding: 0.5rem min(1.458vw, 2.333rem);
+    border-radius: var(--radius-button);
+    font-family: var(--font-label);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.1125rem;
+    text-align: center;
+    text-transform: var(--label-case);
+    white-space: nowrap;
+    cursor: pointer;
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    transition: background-color var(--dur-fast) ease;
+  }
+
+  .btn-secondary:hover,
+  .secondary-button:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+  }
+
+  .btn-label {
+    position: relative;
+    z-index: 1;
+  }
+
+  .card {
+    background-color: var(--card);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-card);
+  }
 }
