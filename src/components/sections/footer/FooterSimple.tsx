@@ -1,3 +1,4 @@
+import React from "react";
 import { useButtonClick } from "@/hooks/useButtonClick";
 
 type FooterColumn = {
@@ -17,7 +18,7 @@ const FooterLinkItem = ({ label, href, onClick }: FooterLink) => {
   return (
     <button
       onClick={handleClick}
-      className="text-base text-primary-cta-text hover:opacity-75 transition-opacity cursor-pointer"
+      className="text-left text-[length:var(--text-body)] text-muted-foreground hover:text-foreground transition-colors cursor-pointer [overflow-wrap:anywhere]"
     >
       {label}
     </button>
@@ -30,7 +31,7 @@ const FooterBottomLink = ({ label, href, onClick }: FooterLink) => {
   return (
     <button
       onClick={handleClick}
-      className="text-sm opacity-50 hover:opacity-75 transition-opacity cursor-pointer"
+      className="text-[length:var(--text-small)] font-mono text-muted-foreground/70 hover:text-foreground transition-colors cursor-pointer"
     >
       {label}
     </button>
@@ -49,26 +50,44 @@ const FooterSimple = ({
   links: FooterLink[];
 }) => {
   return (
-    <footer data-section="footer" aria-label="Site footer" className="w-full py-15 mt-20 primary-button text-primary-cta-text">
-      <div className="w-content-width mx-auto">
-        <div className="flex flex-col md:flex-row gap-10 md:gap-0 justify-between items-start mb-10">
-          <h2 className="text-4xl font-semibold">{brand}</h2>
+    <footer data-section="footer" aria-label="Site footer" className="w-full bg-card border-t border-border/60 py-[clamp(3rem,6vw,4.5rem)] text-foreground">
+      <div className="mx-auto w-[var(--container)] flex flex-col gap-[clamp(2.5rem,5vw,4rem)]">
+        <div className="grid gap-[clamp(2rem,5vw,3.5rem)] lg:grid-cols-12">
+          
+          {/* Brand Info */}
+          <div className="flex flex-col items-start gap-3 lg:col-span-4">
+            <h2 className="text-[length:var(--text-h2)] font-heading font-medium tracking-tight text-foreground">
+              {brand}
+            </h2>
+            <p className="font-mono text-xs text-muted-foreground uppercase tracking-[var(--label-tracking)]">
+              Gran Canaria • Mobile Detailing 24/7
+            </p>
+          </div>
 
-          <div className="w-full md:w-fit flex flex-wrap gap-y-10 md:gap-12">
+          {/* Navigation Columns */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-[var(--gap)] gap-y-[clamp(1.5rem,3vw,2.5rem)] lg:col-span-8">
             {columns.map((column) => (
-              <div key={column.title} className="w-1/2 md:w-auto flex flex-col items-start gap-3">
-                <h3 className="text-sm opacity-50 truncate">{column.title}</h3>
-                {column.items.map((item) => (
-                  <FooterLinkItem key={item.label} label={item.label} href={item.href} onClick={item.onClick} />
-                ))}
-              </div>
+              <nav key={column.title} aria-label={column.title} className="flex flex-col items-start gap-3">
+                <h3 className="font-mono text-[0.6875rem] font-semibold uppercase tracking-[var(--label-tracking)] text-muted-foreground">
+                  {column.title}
+                </h3>
+                <ul className="flex flex-col gap-2">
+                  {column.items.map((item) => (
+                    <li key={item.label}>
+                      <FooterLinkItem label={item.label} href={item.href} onClick={item.onClick} />
+                    </li>
+                  ))}
+                </ul>
+              </nav>
             ))}
           </div>
+
         </div>
 
-        <div className="flex items-center justify-between pt-8 border-t border-primary-cta-text/20">
-          <span className="text-sm opacity-50">{copyright}</span>
-          <div className="flex items-center gap-3">
+        {/* Bottom Bar */}
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-border/40">
+          <span className="font-mono text-xs text-muted-foreground/70">{copyright}</span>
+          <div className="flex items-center gap-4">
             {links.map((link) => (
               <FooterBottomLink key={link.label} label={link.label} href={link.href} onClick={link.onClick} />
             ))}
