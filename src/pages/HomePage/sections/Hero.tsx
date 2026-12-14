@@ -23,11 +23,11 @@ export default function HeroSection(): React.JSX.Element {
 
   return (
     <div data-webild-section="hero" data-section="hero" id="hero" className="relative min-h-screen flex flex-col justify-between overflow-hidden bg-black text-white">
-      {/* Background Image Overlay: Dark Studio with ceiling LED overhead grid */}
+      {/* Background Image Overlay: Lava2GC Car Detailing */}
       <div className="absolute inset-0 z-0">
         <img
-          src="https://0m700a-qr.myshopify.com/cdn/shop/files/lava2-studio-frente-encendido.png?v=1796654345&width=2000"
-          alt="LAVA2 Studio Car Wash"
+          src="lava2-studio-frente-encendido.png"
+          alt="LAVA2GC Lavado y Detailing a Domicilio"
           className="w-full h-full object-cover object-center opacity-70"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-black/60" />
