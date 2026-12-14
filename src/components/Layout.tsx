@@ -30,13 +30,12 @@ function LayoutContent() {
         <header className="sticky top-0 z-50 bg-black/80 backdrop-blur-md border-b border-white/10">
           <div className="w-content-width mx-auto flex items-center justify-between h-16 md:h-20 px-4">
             {/* Logo */}
-            <a href="#hero" className="flex items-center gap-2 group">
+            <a href="#hero" className="flex items-center gap-2.5 group">
               <img
-                src="https://0m700a-qr.myshopify.com/cdn/shop/files/lava2-logo.png?v=1796651103&width=240"
-                alt="LAVA2 Logo"
-                className="h-9 md:h-11 w-auto object-contain transition-transform group-hover:scale-105"
+                src="lava2-logo.png"
+                alt="LAVA2GC logo"
+                className="h-9 md:h-10 w-auto object-contain group-hover:scale-105 transition-transform"
               />
-              <span className="text-xl md:text-2xl font-black tracking-tighter text-white">LAVA2</span>
             </a>
 
             {/* Nav Menu Desktop */}

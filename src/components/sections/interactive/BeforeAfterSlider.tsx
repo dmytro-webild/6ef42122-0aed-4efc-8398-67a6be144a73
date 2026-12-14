@@ -16,16 +16,16 @@ const EXAMPLES: ComparisonItem[] = [
   {
     title: "Carrocería exterior",
     category: "Carrocería exterior",
-    beforeImage: "https://0m700a-qr.myshopify.com/cdn/shop/files/lava2-exterior-antes.png?v=1796649290&width=1400",
-    afterImage: "https://0m700a-qr.myshopify.com/cdn/shop/files/lava2-exterior-despues.png?v=1796649288&width=1400",
+    beforeImage: "https://storage.googleapis.com/webild/users/user_3HmIunhUsPJFEwuG291xChkZ9Bs/uploaded-1796573643450-12lcimqh.png",
+    afterImage: "https://storage.googleapis.com/webild/users/user_3HmIunhUsPJFEwuG291xChkZ9Bs/uploaded-1796573643452-h686cr4h.png",
     beforeLabel: "BEFORE / ANTES",
     afterLabel: "AFTER / DESPUÉS"
   },
   {
     title: "Interior",
     category: "Interior",
-    beforeImage: "https://0m700a-qr.myshopify.com/cdn/shop/files/lava2-interior-antes.png?v=1796649290&width=1400",
-    afterImage: "https://0m700a-qr.myshopify.com/cdn/shop/files/lava2-interior-despues.png?v=1796649290&width=1400",
+    beforeImage: "lava2-antes-interior.png",
+    afterImage: "lava2-despues-interior.png",
     beforeLabel: "BEFORE / ANTES",
     afterLabel: "AFTER / DESPUÉS"
   }
