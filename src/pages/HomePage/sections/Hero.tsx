@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowDown, MessageCircle } from 'lucide-react';
+import { ArrowDown, MessageCircle, Sparkles, MapPin } from 'lucide-react';
 import { useLanguage } from '@/lib/i18n';
 
 export default function HeroSection(): React.JSX.Element {
@@ -12,10 +12,10 @@ export default function HeroSection(): React.JSX.Element {
     : "Tu coche impecable, sin salir de casa";
 
   const subtitle = language === 'en'
-    ? "Mobile car wash and detailing anywhere in Gran Canaria. Available 24/7. No need to provide water or electricity."
+    ? "Mobile car wash and detailing in Maspalomas, Playa del Inglés, Meloneras, Puerto Rico, Mogán and all of Gran Canaria. No need to provide water or electricity."
     : language === 'de'
-    ? "Mobile Autowäsche und Detailing überall auf Gran Canaria. 24/7 verfügbar. Kein Wasser- oder Stromanschluss erforderlich."
-    : "Lavado y detailing a domicilio en toda Gran Canaria. Disponible 24/7. Sin necesidad de aportar agua ni electricidad.";
+    ? "Mobile Autowäsche und Detailing in Maspalomas, Playa del Inglés, Meloneras, Puerto Rico, Mogán und auf ganz Gran Canaria. Kein Wasser- oder Stromanschluss erforderlich."
+    : "Lavado y detallado a domicilio en Maspalomas, Playa del Inglés, Meloneras, Puerto Rico, Mogán y toda Gran Canaria. Sin necesidad de aportar agua ni electricidad.";
 
   const btnWhatsapp = language === 'en' ? "Book on WhatsApp" : language === 'de' ? "Auf WhatsApp buchen" : "Reservar por WhatsApp";
   const btnServices = language === 'en' ? "See services" : language === 'de' ? "Dienste sehen" : "Ver servicios";
@@ -26,16 +26,30 @@ export default function HeroSection(): React.JSX.Element {
       {/* Background Image Overlay: Lava2GC Car Detailing */}
       <div className="absolute inset-0 z-0">
         <img
-          src="lava2-studio-frente-encendido.png"
-          alt="LAVA2GC Lavado y Detailing a Domicilio"
-          className="w-full h-full object-cover object-center opacity-70"
+          src="https://storage.googleapis.com/webild/users/user_3HmIunhUsPJFEwuG291xChkZ9Bs/uploaded-1796573190960-gr5idnlt.png"
+          alt="LAVA2GC Lavado y Detailing a Domicilio Gran Canaria"
+          className="w-full h-full object-cover object-center opacity-65"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-black/60" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-black/70" />
       </div>
 
       {/* Content Container */}
       <div className="relative z-10 w-content-width mx-auto flex-1 flex flex-col justify-center items-start pt-28 pb-16 px-4 md:px-0">
         <div className="max-w-2xl flex flex-col gap-6">
+          
+          {/* Main South Zone & Price Badges */}
+          <div className="flex flex-wrap items-center gap-2.5">
+            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/40 bg-emerald-500/20 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-emerald-300 backdrop-blur-md">
+              <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
+              <span>Desde 20 €</span>
+            </div>
+
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3.5 py-1 text-xs font-semibold text-gray-200 backdrop-blur-md">
+              <MapPin className="w-3.5 h-3.5 text-emerald-400" />
+              <span>Zona Sur: Maspalomas, Meloneras, Puerto Rico y Mogán</span>
+            </div>
+          </div>
+
           <h1 className="text-4xl sm:text-6xl md:text-7xl 2xl:text-8xl font-black tracking-tight leading-[1.08] text-white">
             {title}
           </h1>

@@ -60,7 +60,7 @@ const FooterSimple = ({
               {brand}
             </h2>
             <p className="font-mono text-xs text-muted-foreground uppercase tracking-[var(--label-tracking)]">
-              Gran Canaria • Mobile Detailing 24/7
+              Gran Canaria • Mobile Detailing
             </p>
           </div>
 

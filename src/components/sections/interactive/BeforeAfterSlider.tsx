@@ -24,8 +24,8 @@ const EXAMPLES: ComparisonItem[] = [
   {
     title: "Interior",
     category: "Interior",
-    beforeImage: "lava2-antes-interior.png",
-    afterImage: "lava2-despues-interior.png",
+    beforeImage: "https://storage.googleapis.com/webild/users/user_3HmIunhUsPJFEwuG291xChkZ9Bs/uploaded-1796573190964-h9zwomwt.png",
+    afterImage: "https://storage.googleapis.com/webild/users/user_3HmIunhUsPJFEwuG291xChkZ9Bs/uploaded-1796573190965-r70cem3j.png",
     beforeLabel: "BEFORE / ANTES",
     afterLabel: "AFTER / DESPUÉS"
   }

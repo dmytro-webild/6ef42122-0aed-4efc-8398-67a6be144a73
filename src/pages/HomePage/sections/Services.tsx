@@ -90,8 +90,6 @@ export default function ServicesSection(): React.JSX.Element {
     ? "Wählen Sie die Pflegestufe für Ihr Auto. Wir bestätigen den Endpreis auf WhatsApp je nach Fahrzeug und Zustand."
     : "Elige el nivel de cuidado que necesita tu vehículo. Confirmamos el precio final por WhatsApp según el vehículo y su estado.";
 
-  const btnQuote = language === 'en' ? "Get a quote" : language === 'de' ? "Angebot anfordern" : "Pedir presupuesto";
-
   return (
     <div id="servicios" data-section="services" className="py-20 bg-black text-white relative border-b border-white/10">
       <div className="w-content-width mx-auto flex flex-col gap-14">
@@ -117,18 +115,38 @@ export default function ServicesSection(): React.JSX.Element {
                 <span className="text-sm text-gray-400">desde / from</span>
                 <span className="text-4xl md:text-5xl font-black text-white">20 €</span>
               </div>
-              <p className="text-sm text-gray-300 leading-relaxed">
-                {language === 'en' ? "Hand exterior wash, wheels and windows." : language === 'de' ? "Handwäsche außen, Felgen und Scheiben." : "Lavado exterior a mano, llantas y cristales."}
+              <p className="text-xs font-semibold text-emerald-400 mb-4 uppercase tracking-wider">
+                {language === 'en' ? "Essential exterior wash" : "Lavado exterior a mano"}
               </p>
+
+              <ul className="space-y-2.5 text-sm text-gray-300">
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <span>Lavado exterior a mano</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <span>Limpieza de llantas</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <span>Cristales exteriores</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <span>Secado a mano con microfibra</span>
+                </li>
+              </ul>
             </div>
 
             <a
-              href="https://wa.me/34656474532?text=Hola%20LAVA2,%20quisiera%20pedir%20presupuesto%20para%20el%20paquete%20Esencial%20(desde%2020%20%E2%82%AC)"
+              href="https://wa.me/34656474532?text=Hola%20LAVA2,%20quisiera%20reservar%20el%20paquete%20Esencial%20(desde%2020%20%E2%82%AC)"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full py-3.5 px-4 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl text-center transition-colors text-sm cursor-pointer"
+              className="w-full py-3.5 px-4 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl text-center transition-colors text-sm cursor-pointer flex items-center justify-center gap-2"
             >
-              {btnQuote}
+              <MessageCircle className="w-4 h-4 fill-white text-emerald-500" />
+              <span>{language === 'en' ? "Book Essential" : "Reservar Esencial"}</span>
             </a>
           </div>
 
@@ -144,18 +162,46 @@ export default function ServicesSection(): React.JSX.Element {
                 <span className="text-sm text-gray-400">desde / from</span>
                 <span className="text-4xl md:text-5xl font-black text-emerald-400">50 €</span>
               </div>
-              <p className="text-sm text-gray-300 leading-relaxed">
-                {language === 'en' ? "Interior + exterior, full vacuuming and plastics." : language === 'de' ? "Innen + Außen, vollständiges Saugen und Kunststoffe." : "Interior + exterior, aspirado completo y plásticos."}
+              <p className="text-xs font-semibold text-emerald-400 mb-4 uppercase tracking-wider">
+                {language === 'en' ? "Interior + Exterior complete" : "Interior + exterior completo"}
               </p>
+
+              <ul className="space-y-2.5 text-sm text-gray-300">
+                <li className="flex items-start gap-2 font-semibold text-white">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <span>Todo lo anterior del paquete Esencial</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <span>Aspirado completo de interior</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <span>Salpicadero y consola central</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <span>Acondicionamiento de plásticos</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <span>Cristales interiores sin velos</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <span>Limpieza de maletero</span>
+                </li>
+              </ul>
             </div>
 
             <a
-              href="https://wa.me/34656474532?text=Hola%20LAVA2,%20quisiera%20pedir%20presupuesto%20para%20el%20paquete%20Est%C3%A1ndar%20(desde%2050%20%E2%82%AC)"
+              href="https://wa.me/34656474532?text=Hola%20LAVA2,%20quisiera%20reservar%20el%20paquete%20Est%C3%A1ndar%20(desde%2050%20%E2%82%AC)"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full py-3.5 px-4 bg-emerald-500 hover:bg-emerald-600 text-white font-bold rounded-xl text-center transition-transform hover:scale-[1.02] text-sm cursor-pointer shadow-lg"
+              className="w-full py-3.5 px-4 bg-emerald-500 hover:bg-emerald-600 text-white font-bold rounded-xl text-center transition-transform hover:scale-[1.02] text-sm cursor-pointer shadow-lg flex items-center justify-center gap-2"
             >
-              {btnQuote}
+              <MessageCircle className="w-4 h-4 fill-white text-emerald-500" />
+              <span>{language === 'en' ? "Book Standard" : "Reservar Estándar"}</span>
             </a>
           </div>
 
@@ -167,18 +213,42 @@ export default function ServicesSection(): React.JSX.Element {
                 <span className="text-sm text-gray-400">desde / from</span>
                 <span className="text-4xl md:text-5xl font-black text-white">60 €</span>
               </div>
-              <p className="text-sm text-gray-300 leading-relaxed">
-                {language === 'en' ? "Deep, full detailing, interior and exterior." : language === 'de' ? "Tiefen-Komplett-Detailing, innen und außen." : "Detailing completo y profundo, interior y exterior."}
+              <p className="text-xs font-semibold text-emerald-400 mb-4 uppercase tracking-wider">
+                {language === 'en' ? "Deep professional detailing" : "Detailing integral profesional"}
               </p>
+
+              <ul className="space-y-2.5 text-sm text-gray-300">
+                <li className="flex items-start gap-2 font-semibold text-white">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <span>Todo lo anterior del paquete Estándar</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <span>Inyección-extracción en tapicería</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <span>Tratamiento de manchas difíciles</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <span>Nutrición de cuero y plásticos</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <span>Cera cerámica protectora</span>
+                </li>
+              </ul>
             </div>
 
             <a
-              href="https://wa.me/34656474532?text=Hola%20LAVA2,%20quisiera%20pedir%20presupuesto%20para%20el%20paquete%20Completo%20(desde%2060%20%E2%82%AC)"
+              href="https://wa.me/34656474532?text=Hola%20LAVA2,%20quisiera%20reservar%20el%20paquete%20Completo%20(desde%2060%20%E2%82%AC)"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full py-3.5 px-4 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl text-center transition-colors text-sm cursor-pointer"
+              className="w-full py-3.5 px-4 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl text-center transition-colors text-sm cursor-pointer flex items-center justify-center gap-2"
             >
-              {btnQuote}
+              <MessageCircle className="w-4 h-4 fill-white text-emerald-500" />
+              <span>{language === 'en' ? "Book Complete" : "Reservar Completo"}</span>
             </a>
           </div>
 
@@ -277,7 +347,7 @@ export default function ServicesSection(): React.JSX.Element {
 
                       <div className="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between text-xs text-emerald-400 font-bold">
                         <span>Ver detalles ›</span>
-                        <span>24/7</span>
+                        <span>Reserva WhatsApp</span>
                       </div>
                     </div>
 

@@ -39,24 +39,23 @@ export default function PriceCalculator(): React.JSX.Element {
   };
 
   const waMessage = encodeURIComponent(
-    `Hola Lava2GC, quisiera reservar con este presupuesto calculado:\n` +
+    `Hola LAVA2, quisiera reservar con este presupuesto calculado:\n` +
     `• Vehículo: ${vehicleType === 'turismo' ? 'Turismo / Berlina' : 'SUV / Furgoneta (+10 €)'}\n` +
     `• Paquete: ${pkg.toUpperCase()} (${packagePrices[pkg]} €)\n` +
-    `• Desplazamiento: desde ${displacementPrice} € según la zona\n` +
     `• Extras: ${Object.entries(extras).filter(([, v]) => v).map(([k]) => k).join(', ') || 'Ninguno'}\n` +
-    `• Total estimado: desde ${total} €\n` +
+    `• Total estimado: desde ${total} € (incluye desplazamiento desde 5 €; precio final confirmado por WhatsApp)\n` +
     `¿Podemos confirmar fecha y hora?`
   );
 
   return (
     <section id="calculadora" data-section="calculadora" className="py-20 bg-background text-foreground relative">
       <div className="w-content-width mx-auto flex flex-col gap-8">
-        
+
         {/* Header */}
         <div className="flex flex-col items-center text-center gap-3">
           <div className="px-3 py-1 text-sm card rounded flex items-center gap-2 border border-primary-cta/40">
             <Calculator className="w-4 h-4 text-primary-cta" />
-            <span className="font-semibold text-primary-cta font-mono">Calculadora 24/7</span>
+            <span className="font-semibold text-primary-cta font-mono">Calculadora de Precios</span>
           </div>
 
           <h2 className="text-4xl md:text-6xl font-bold tracking-tight text-balance">
@@ -225,7 +224,7 @@ export default function PriceCalculator(): React.JSX.Element {
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
                 </span>
-                <span>Cálculo Instantáneo 24/7</span>
+                <span>Cálculo Instantáneo</span>
               </div>
 
               <h3 className="text-xl font-semibold opacity-90">{t.estimatedTotal}</h3>
@@ -236,6 +235,10 @@ export default function PriceCalculator(): React.JSX.Element {
                   {total} €
                 </span>
               </div>
+
+              <p className="text-xs text-emerald-400 font-semibold mb-3">
+                Total estimado desde {total} € (incluye desplazamiento desde 5 €; precio final confirmado por WhatsApp)
+              </p>
 
               <div className="space-y-2 border-t border-b border-accent/20 py-4 text-xs text-accent">
                 <div className="flex justify-between">
@@ -248,7 +251,7 @@ export default function PriceCalculator(): React.JSX.Element {
                 </div>
                 <div className="flex justify-between font-semibold text-primary-cta">
                   <span>Desplazamiento a domicilio:</span>
-                  <span>desde {displacementPrice} €</span>
+                  <span>desde {displacementPrice} € incluido</span>
                 </div>
                 <div className="flex justify-between">
                   <span>Extras incluidos:</span>

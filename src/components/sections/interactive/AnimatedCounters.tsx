@@ -103,11 +103,11 @@ export default function AnimatedCounters(): React.JSX.Element {
             <div className="w-12 h-12 rounded-full bg-emerald-500/10 text-emerald-400 flex items-center justify-center mb-1">
               <Clock className="w-6 h-6" />
             </div>
-            <p className="text-3xl md:text-5xl font-black text-emerald-400">
-              24/7
+            <p className="text-2xl md:text-3xl font-black text-emerald-400">
+              Reserva
             </p>
             <p className="text-xs md:text-sm font-semibold text-accent uppercase tracking-wider">
-              Horas & Días Activos
+              Vía WhatsApp
             </p>
           </div>
 
