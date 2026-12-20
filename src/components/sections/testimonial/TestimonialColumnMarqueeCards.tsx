@@ -38,18 +38,13 @@ const GoogleIcon = () => (
 
 const TestimonialCard = ({ testimonial }: { testimonial: Testimonial }) => {
   const rating = testimonial.rating ?? 5;
-  const mapsUrl = testimonial.googleMapsUrl || "https://www.google.com/maps/search/?api=1&query=LAVA2GC";
   const initial = testimonial.name ? testimonial.name.trim().charAt(0).toUpperCase() : "L";
-  const showRole = testimonial.role && testimonial.role !== "Reseña verificada en Google Maps";
+  const showRole = Boolean(testimonial.role && testimonial.role !== "Reseña verificada en Google Maps");
+  const hasGoogleBadge = testimonial.googleVerified === true;
+  const mapsUrl = testimonial.googleMapsUrl;
 
-  return (
-    <a
-      href={mapsUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={`Ver reseña de ${testimonial.name} en Google Maps`}
-      className="flex flex-col justify-between gap-4 xl:gap-5 2xl:gap-6 h-full p-6 xl:p-7 2xl:p-8 rounded card hover:border-primary/50 transition-all hover:shadow-lg cursor-pointer group block text-left"
-    >
+  const cardContent = (
+    <>
       <div className="flex flex-col items-start gap-3 xl:gap-4">
         <div className="flex items-center justify-between w-full">
           <div className="flex items-center gap-1">
@@ -57,7 +52,7 @@ const TestimonialCard = ({ testimonial }: { testimonial: Testimonial }) => {
               <Star key={i} className="size-4 text-amber-400 fill-amber-400" strokeWidth={1} />
             ))}
           </div>
-          {testimonial.googleVerified !== false && (
+          {hasGoogleBadge && (
             <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs bg-foreground/5 text-foreground/80 font-medium border border-border/30 group-hover:border-primary/40 group-hover:text-primary transition-colors">
               <GoogleIcon />
               <span>Google Maps</span>
@@ -84,7 +79,27 @@ const TestimonialCard = ({ testimonial }: { testimonial: Testimonial }) => {
           <span className="text-xs text-foreground/50 shrink-0">{testimonial.date}</span>
         )}
       </div>
-    </a>
+    </>
+  );
+
+  if (mapsUrl) {
+    return (
+      <a
+        href={mapsUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Ver reseña de ${testimonial.name} en Google Maps`}
+        className="flex flex-col justify-between gap-4 xl:gap-5 2xl:gap-6 h-full p-6 xl:p-7 2xl:p-8 rounded card hover:border-primary/50 transition-all hover:shadow-lg cursor-pointer group block text-left"
+      >
+        {cardContent}
+      </a>
+    );
+  }
+
+  return (
+    <div className="flex flex-col justify-between gap-4 xl:gap-5 2xl:gap-6 h-full p-6 xl:p-7 2xl:p-8 rounded card hover:border-primary/50 transition-all hover:shadow-lg group block text-left">
+      {cardContent}
+    </div>
   );
 };
 
@@ -97,14 +112,15 @@ const TestimonialColumnMarqueeCards = ({
   testimonials,
   textAnimation,
 }: {
-  tag: string;
+  tag?: string;
   title: string;
-  description: string;
+  description?: string;
   primaryButton?: { text: string; href: string };
   secondaryButton?: { text: string; href: string };
   testimonials: Testimonial[];
   textAnimation: "slide-up" | "fade-blur" | "fade";
 }) => {
+  const isGrid = testimonials.length <= 3;
   const third = Math.ceil(testimonials.length / 3);
   const leftColumn = testimonials.slice(0, third);
   const middleColumn = testimonials.slice(third, third * 2);
@@ -114,10 +130,12 @@ const TestimonialColumnMarqueeCards = ({
     <section aria-label="Testimonials section" className="py-20">
       <div className="flex flex-col gap-8 md:gap-10">
         <div className="flex flex-col items-center gap-2 w-content-width mx-auto">
-          <div className="flex items-center gap-2 px-3.5 py-1 mb-1 text-sm card rounded-full w-fit">
-            <GoogleIcon />
-            <p className="font-medium">{tag}</p>
-          </div>
+          {tag && (
+            <div className="flex items-center gap-2 px-3.5 py-1 mb-1 text-sm card rounded-full w-fit">
+              <GoogleIcon />
+              <p className="font-medium">{tag}</p>
+            </div>
+          )}
 
           <TextAnimation
             text={title}
@@ -127,13 +145,15 @@ const TestimonialColumnMarqueeCards = ({
             className="md:max-w-8/10 text-6xl 2xl:text-7xl leading-[1.15] font-semibold text-center text-balance"
           />
 
-          <TextAnimation
-            text={description}
-            variant={textAnimation}
-            gradientText={false}
-            tag="p"
-            className="md:max-w-7/10 text-lg md:text-xl leading-snug text-center text-balance"
-          />
+          {description && (
+            <TextAnimation
+              text={description}
+              variant={textAnimation}
+              gradientText={false}
+              tag="p"
+              className="md:max-w-7/10 text-lg md:text-xl leading-snug text-center text-balance"
+            />
+          )}
 
           {(primaryButton || secondaryButton) && (
             <div className="flex flex-wrap justify-center gap-3 mt-2 md:mt-3">
@@ -144,31 +164,39 @@ const TestimonialColumnMarqueeCards = ({
         </div>
 
         <ScrollReveal variant="slide-up" className="w-content-width mx-auto">
-          <div className="flex gap-5 h-[450px] md:h-[550px] overflow-hidden mask-fade-y-medium">
-            <div className="flex-1 overflow-hidden group">
-              <div className="flex flex-col gap-5 animate-marquee-vertical-reverse group-hover:[animation-play-state:paused]" style={{ animationDuration: "50s" }}>
-                {[...leftColumn, ...leftColumn, ...leftColumn, ...leftColumn].map((testimonial, i) => (
-                  <TestimonialCard key={`left-${i}`} testimonial={testimonial} />
-                ))}
-              </div>
+          {isGrid ? (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {testimonials.map((testimonial, i) => (
+                <TestimonialCard key={`grid-${i}`} testimonial={testimonial} />
+              ))}
             </div>
+          ) : (
+            <div className="flex gap-5 h-[450px] md:h-[550px] overflow-hidden mask-fade-y-medium">
+              <div className="flex-1 overflow-hidden group">
+                <div className="flex flex-col gap-5 animate-marquee-vertical-reverse group-hover:[animation-play-state:paused]" style={{ animationDuration: "50s" }}>
+                  {[...leftColumn, ...leftColumn, ...leftColumn, ...leftColumn].map((testimonial, i) => (
+                    <TestimonialCard key={`left-${i}`} testimonial={testimonial} />
+                  ))}
+                </div>
+              </div>
 
-            <div className="hidden md:block flex-1 overflow-hidden group">
-              <div className="flex flex-col gap-5 animate-marquee-vertical group-hover:[animation-play-state:paused]" style={{ animationDuration: "45s" }}>
-                {[...middleColumn, ...middleColumn, ...middleColumn, ...middleColumn].map((testimonial, i) => (
-                  <TestimonialCard key={`mid-${i}`} testimonial={testimonial} />
-                ))}
+              <div className="hidden md:block flex-1 overflow-hidden group">
+                <div className="flex flex-col gap-5 animate-marquee-vertical group-hover:[animation-play-state:paused]" style={{ animationDuration: "45s" }}>
+                  {[...middleColumn, ...middleColumn, ...middleColumn, ...middleColumn].map((testimonial, i) => (
+                    <TestimonialCard key={`mid-${i}`} testimonial={testimonial} />
+                  ))}
+                </div>
               </div>
-            </div>
 
-            <div className="hidden md:block flex-1 overflow-hidden group">
-              <div className="flex flex-col gap-5 animate-marquee-vertical-reverse group-hover:[animation-play-state:paused]" style={{ animationDuration: "55s" }}>
-                {[...rightColumn, ...rightColumn, ...rightColumn, ...rightColumn].map((testimonial, i) => (
-                  <TestimonialCard key={`right-${i}`} testimonial={testimonial} />
-                ))}
+              <div className="hidden md:block flex-1 overflow-hidden group">
+                <div className="flex flex-col gap-5 animate-marquee-vertical-reverse group-hover:[animation-play-state:paused]" style={{ animationDuration: "55s" }}>
+                  {[...rightColumn, ...rightColumn, ...rightColumn, ...rightColumn].map((testimonial, i) => (
+                    <TestimonialCard key={`right-${i}`} testimonial={testimonial} />
+                  ))}
+                </div>
               </div>
             </div>
-          </div>
+          )}
         </ScrollReveal>
       </div>
     </section>
