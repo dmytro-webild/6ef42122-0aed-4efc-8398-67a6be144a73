@@ -26,7 +26,7 @@ export default function FloatingWhatsApp(): React.JSX.Element {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
               </span>
-              <span>Disponibles Ahora • 24/7</span>
+              <span>Atención por WhatsApp</span>
             </div>
             <p className="text-xs md:text-sm font-medium text-foreground leading-snug">
               {t.waPopup}
@@ -36,11 +36,11 @@ export default function FloatingWhatsApp(): React.JSX.Element {
 
         {/* WhatsApp Icon Button */}
         <a
-          href="https://wa.me/34656474532?text=Hola%20Lava2GC,%20necesito%20un%20lavado%20a%20domicilio%2024/7"
+          href="https://wa.me/34656474532?text=Hola%20LAVA2,%20necesito%20un%20lavado%20a%20domicilio"
           target="_blank"
           rel="noopener noreferrer"
           className="w-14 h-14 md:w-16 md:h-16 rounded-full bg-emerald-500 text-white flex items-center justify-center shadow-[0_0_20px_rgba(16,185,129,0.5)] hover:scale-110 transition-transform duration-200 group cursor-pointer border-2 border-white/30"
-          aria-label="Contactar por WhatsApp 24/7"
+          aria-label="Contactar por WhatsApp"
         >
           <MessageCircle className="w-8 h-8 md:w-9 md:h-9 fill-white text-emerald-500" />
         </a>
@@ -57,13 +57,13 @@ export default function FloatingWhatsApp(): React.JSX.Element {
         </a>
 
         <a
-          href="https://wa.me/34656474532?text=Hola%20Lava2GC,%20quiero%20reservar%20un%20lavado"
+          href="https://wa.me/34656474532?text=Hola%20LAVA2,%20quiero%20reservar%20un%20lavado"
           target="_blank"
           rel="noopener noreferrer"
           className="primary-button flex-1 py-2.5 rounded-lg text-white font-bold text-xs flex items-center justify-center gap-2 text-center"
         >
           <MessageCircle className="w-4 h-4 fill-white text-primary-cta" />
-          <span>WhatsApp 24/7</span>
+          <span>WhatsApp</span>
         </a>
       </div>
     </>

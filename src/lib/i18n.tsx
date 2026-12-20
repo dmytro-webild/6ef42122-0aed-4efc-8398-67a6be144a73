@@ -6,17 +6,17 @@ export type Language = 'es' | 'en' | 'de';
 
 export const translations = {
   es: {
-    badge247: "Disponibles ahora • 24/7",
+    badge247: "Reserva por WhatsApp",
     heroTag: "Lavado de coches a domicilio en Gran Canaria",
-    heroH1: "Lavado de coches a domicilio en Gran Canaria, 24h, 7 días",
-    heroSub: "Vamos a tu casa, oficina u hotel, de día o de noche. Tú no te mueves, tu coche queda impecable.",
-    btnWhatsapp: "Reserva 24/7 por WhatsApp",
+    heroH1: "Lavado de coches a domicilio en Gran Canaria",
+    heroSub: "Vamos a tu casa, oficina u hotel. Tú no te mueves, tu coche queda impecable.",
+    btnWhatsapp: "Reservar por WhatsApp",
     btnCalculate: "Calcular Precio y Reservar",
     btnCall: "Llamar ahora: +34 656 474 532",
     navHome: "Inicio",
     navMap: "Mapa Gran Canaria",
     navCalc: "Calculadora",
-    navBooking: "Reserva 24/7",
+    navBooking: "Reservar",
     navServices: "Servicios",
     navBeforeAfter: "Antes/Después",
     navLoyalty: "Fidelidad",
@@ -26,12 +26,12 @@ export const translations = {
     navContact: "Contacto",
     
     // Map section
-    mapTitle: "Mapa de Gran Canaria - Servicio a Domicilio 24/7",
+    mapTitle: "Mapa de Gran Canaria - Servicio a Domicilio",
     mapSub: "Cubrimos toda la isla. Haz clic en tu municipio o busca tu ubicación exacta.",
     mapSearchPlaceholder: "Introduce tu municipio o dirección en Gran Canaria...",
     mapSearchBtn: "Buscar zona",
     mapLocationBtn: "Usar mi ubicación",
-    mapAvailableBadge: "Disponible 24/7 en toda la isla",
+    mapAvailableBadge: "Llegada según zona y disponibilidad",
     mapReserveZone: "Reservar ahora en esta zona",
     
     // Calculator
@@ -54,11 +54,11 @@ export const translations = {
     
     // Step booking
     stepTitle: "Reserva Tu Lavado Paso a Paso",
-    stepSub: "Completa el formulario interactivo y confirmaremos tu cita 24/7 al instante por WhatsApp.",
+    stepSub: "Completa el formulario interactivo y confirmaremos tu cita al instante por WhatsApp.",
     step1: "1. Servicio",
     step2: "2. Vehículo y Extras",
     step3: "3. Ubicación",
-    step4: "4. Fecha y Hora 24/7",
+    step4: "4. Fecha y Hora deseada",
     step5: "5. Confirmación",
     nextStep: "Siguiente paso",
     prevStep: "Paso anterior",
@@ -71,24 +71,24 @@ export const translations = {
     
     // FAQs
     faqTitle: "Preguntas Frecuentes (FAQ)",
-    faqSub: "Todo lo que necesitas saber sobre nuestro servicio de lavado a domicilio 24/7 en Gran Canaria.",
+    faqSub: "Todo lo que necesitas saber sobre nuestro servicio de lavado a domicilio en Gran Canaria.",
     faqSearchPlaceholder: "Buscar una pregunta...",
     
     // WhatsApp popup
-    waPopup: "¿Necesitas un lavado ahora? Estamos disponibles 24/7",
+    waPopup: "¿Necesitas un lavado? Reserva por WhatsApp",
   },
   en: {
-    badge247: "Available Now • 24/7",
+    badge247: "Book on WhatsApp",
     heroTag: "Mobile Car Wash in Gran Canaria",
-    heroH1: "Mobile Car Wash in Gran Canaria, 24/7",
-    heroSub: "We come to your house, office or hotel, day or night. You stay comfortable, your car stays spotless.",
-    btnWhatsapp: "Book 24/7 on WhatsApp",
+    heroH1: "Mobile Car Wash in Gran Canaria",
+    heroSub: "We come to your house, office or hotel. You stay comfortable, your car stays spotless.",
+    btnWhatsapp: "Book on WhatsApp",
     btnCalculate: "Calculate Price & Book",
     btnCall: "Call now: +34 656 474 532",
     navHome: "Home",
     navMap: "Gran Canaria Map",
     navCalc: "Calculator",
-    navBooking: "24/7 Booking",
+    navBooking: "Book Now",
     navServices: "Services",
     navBeforeAfter: "Before/After",
     navLoyalty: "Loyalty",
@@ -98,12 +98,12 @@ export const translations = {
     navContact: "Contact",
     
     // Map section
-    mapTitle: "Gran Canaria Map - 24/7 Mobile Service",
+    mapTitle: "Gran Canaria Map - Mobile Service",
     mapSub: "We cover the whole island. Click on your municipality or search your exact location.",
     mapSearchPlaceholder: "Enter your town or address in Gran Canaria...",
     mapSearchBtn: "Search zone",
     mapLocationBtn: "Use my location",
-    mapAvailableBadge: "Available 24/7 island-wide",
+    mapAvailableBadge: "Arrival depending on area and availability",
     mapReserveZone: "Book now in this zone",
     
     // Calculator
@@ -126,11 +126,11 @@ export const translations = {
     
     // Step booking
     stepTitle: "Step-by-Step Car Wash Booking",
-    stepSub: "Fill out the interactive form and confirm your 24/7 appointment instantly via WhatsApp.",
+    stepSub: "Fill out the interactive form and confirm your appointment instantly via WhatsApp.",
     step1: "1. Service",
     step2: "2. Vehicle & Extras",
     step3: "3. Location",
-    step4: "4. Date & Time 24/7",
+    step4: "4. Preferred Date & Time",
     step5: "5. Confirmation",
     nextStep: "Next step",
     prevStep: "Previous step",
@@ -143,24 +143,24 @@ export const translations = {
     
     // FAQs
     faqTitle: "Frequently Asked Questions (FAQ)",
-    faqSub: "Everything you need to know about our 24/7 mobile car wash service in Gran Canaria.",
+    faqSub: "Everything you need to know about our mobile car wash service in Gran Canaria.",
     faqSearchPlaceholder: "Search a question...",
     
     // WhatsApp popup
-    waPopup: "Need a car wash right now? We are available 24/7",
+    waPopup: "Need a car wash? Book easily on WhatsApp",
   },
   de: {
-    badge247: "Jetzt verfügbar • 24/7",
+    badge247: "Über WhatsApp buchen",
     heroTag: "Mobile Autowäsche auf Gran Canaria",
-    heroH1: "Mobile Autowäsche auf Gran Canaria, 24/7",
-    heroSub: "Wir kommen zu Ihnen nach Hause, ins Büro oder ins Hotel, Tag und Nacht. Sie entspannen sich, Ihr Auto wird makellos.",
-    btnWhatsapp: "24/7 über WhatsApp buchen",
+    heroH1: "Mobile Autowäsche auf Gran Canaria",
+    heroSub: "Wir kommen zu Ihnen nach Hause, ins Büro oder ins Hotel. Sie entspannen sich, Ihr Auto wird makellos.",
+    btnWhatsapp: "Über WhatsApp buchen",
     btnCalculate: "Preis berechnen & Buchen",
     btnCall: "Jetzt anrufen: +34 656 474 532",
     navHome: "Startseite",
     navMap: "Gran Canaria Karte",
     navCalc: "Rechner",
-    navBooking: "24/7 Buchung",
+    navBooking: "Buchung",
     navServices: "Leistungen",
     navBeforeAfter: "Vorher/Nachher",
     navLoyalty: "Treuekarte",
@@ -170,12 +170,12 @@ export const translations = {
     navContact: "Kontakt",
     
     // Map section
-    mapTitle: "Karte von Gran Canaria - 24/7 Mobiler Service",
+    mapTitle: "Karte von Gran Canaria - Mobiler Service",
     mapSub: "Wir decken die gesamte Insel ab. Klicken Sie auf Ihre Gemeinde oder suchen Sie Ihren Standort.",
     mapSearchPlaceholder: "Gemeinde oder Adresse auf Gran Canaria eingeben...",
     mapSearchBtn: "Zone suchen",
     mapLocationBtn: "Standort verwenden",
-    mapAvailableBadge: "24/7 auf der gesamten Insel verfügbar",
+    mapAvailableBadge: "Ankunft je nach Gebiet und Verfügbarkeit",
     mapReserveZone: "Jetzt für diese Zone buchen",
     
     // Calculator
@@ -198,11 +198,11 @@ export const translations = {
     
     // Step booking
     stepTitle: "Schritt-für-Schritt Buchung",
-    stepSub: "Füllen Sie das Formular aus und bestätigen Sie Ihren 24/7 Termin direkt per WhatsApp.",
+    stepSub: "Füllen Sie das Formular aus und bestätigen Sie Ihren Termin direkt per WhatsApp.",
     step1: "1. Leistung",
     step2: "2. Fahrzeug & Extras",
     step3: "3. Standort",
-    step4: "4. Datum & Uhrzeit 24/7",
+    step4: "4. Wunschdatum & Uhrzeit",
     step5: "5. Bestätigung",
     nextStep: "Nächster Schritt",
     prevStep: "Vorheriger Schritt",
@@ -215,11 +215,11 @@ export const translations = {
     
     // FAQs
     faqTitle: "Häufig gestellte Fragen (FAQ)",
-    faqSub: "Alles, was Sie über unseren 24/7 mobilen Autowaschservice auf Gran Canaria wissen müssen.",
+    faqSub: "Alles, was Sie über unseren mobilen Autowaschservice auf Gran Canaria wissen müssen.",
     faqSearchPlaceholder: "Frage suchen...",
     
     // WhatsApp popup
-    waPopup: "Brauchen Sie jetzt eine Autowäsche? Wir sind 24/7 für Sie da",
+    waPopup: "Brauchen Sie eine Autowäsche? Buchen Sie bequem über WhatsApp",
   }
 };
 

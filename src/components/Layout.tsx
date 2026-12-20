@@ -5,7 +5,7 @@ import SiteBackgroundSlot from "@/components/ui/SiteBackgroundSlot";
 import { Outlet } from 'react-router-dom';
 import { StyleProvider } from "@/components/ui/StyleProvider";
 import { LanguageProvider, useLanguage } from '@/lib/i18n';
-import { X, ShieldCheck, Menu } from 'lucide-react';
+import { X, ShieldCheck, Menu, Instagram } from 'lucide-react';
 
 function LayoutContent() {
   const { t, language, setLanguage } = useLanguage();
@@ -29,13 +29,11 @@ function LayoutContent() {
       <SectionErrorBoundary name="navbar">
         <header className="sticky top-0 z-50 bg-black/80 backdrop-blur-md border-b border-white/10">
           <div className="w-content-width mx-auto flex items-center justify-between h-16 md:h-20 px-4">
-            {/* Logo */}
-            <a href="#hero" className="flex items-center gap-2.5 group">
-              <img
-                src="lava2-logo.png"
-                alt="LAVA2GC logo"
-                className="h-9 md:h-10 w-auto object-contain group-hover:scale-105 transition-transform"
-              />
+            {/* Clean Text Logo LAVA2 */}
+            <a href="#hero" className="flex items-center gap-1 group">
+              <span className="text-xl md:text-2xl font-black tracking-wider text-white group-hover:text-emerald-400 transition-colors">
+                LAVA<span className="text-emerald-400">2</span>
+              </span>
             </a>
 
             {/* Nav Menu Desktop */}
@@ -51,8 +49,32 @@ function LayoutContent() {
               ))}
             </nav>
 
-            {/* Right CTAs & Lang */}
+            {/* Right CTAs, Social Links & Lang */}
             <div className="flex items-center gap-3">
+              {/* Social Links */}
+              <div className="hidden sm:flex items-center gap-2 text-gray-300">
+                <a
+                  href="https://www.instagram.com/lava2gc"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram @lava2gc"
+                  className="p-1.5 rounded-full bg-white/5 hover:bg-white/15 hover:text-emerald-400 transition-colors"
+                >
+                  <Instagram className="w-4 h-4" />
+                </a>
+                <a
+                  href="https://www.tiktok.com/@lava2gc"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="TikTok @lava2gc"
+                  className="p-1.5 rounded-full bg-white/5 hover:bg-white/15 hover:text-emerald-400 transition-colors"
+                >
+                  <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                    <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 1 1-5.2-1.74 2.89 2.89 0 0 1 2.31-2.83V7.59a6.34 6.34 0 0 0-5.65 6.3 6.34 6.34 0 1 0 10.9-4.32A8.3 8.3 0 0 0 20 10.55V7.1a8.27 8.27 0 0 1-.41-.41z" />
+                  </svg>
+                </a>
+              </div>
+
               {/* Language Selector Toggle */}
               <div className="flex items-center bg-white/5 border border-white/10 rounded-full p-1 text-xs font-bold text-gray-300">
                 {(['es', 'en', 'de'] as const).map((lang) => (
@@ -95,7 +117,7 @@ function LayoutContent() {
           {/* Mobile Nav Drawer */}
           {mobileMenuOpen && (
             <div className="lg:hidden bg-black/95 border-b border-white/10 backdrop-blur-xl px-4 py-6 animate-in slide-in-from-top-2 duration-200">
-              <nav className="flex flex-col gap-4 text-base font-medium text-gray-200">
+              <nav className="flex flex-col gap-4 text-base font-medium text-gray-200 mb-4">
                 {navItems.map((item) => (
                   <a
                     key={item.href}
@@ -107,6 +129,28 @@ function LayoutContent() {
                   </a>
                 ))}
               </nav>
+              <div className="flex items-center gap-4 pt-2 text-gray-300">
+                <a
+                  href="https://www.instagram.com/lava2gc"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 text-sm hover:text-emerald-400"
+                >
+                  <Instagram className="w-4 h-4" />
+                  <span>Instagram</span>
+                </a>
+                <a
+                  href="https://www.tiktok.com/@lava2gc"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 text-sm hover:text-emerald-400"
+                >
+                  <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                    <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 1 1-5.2-1.74 2.89 2.89 0 0 1 2.31-2.83V7.59a6.34 6.34 0 0 0-5.65 6.3 6.34 6.34 0 1 0 10.9-4.32A8.3 8.3 0 0 0 20 10.55V7.1a8.27 8.27 0 0 1-.41-.41z" />
+                  </svg>
+                  <span>TikTok</span>
+                </a>
+              </div>
             </div>
           )}
         </header>
@@ -121,7 +165,7 @@ function LayoutContent() {
           brand="LAVA2"
           columns={[
             {
-              title: "Servicios 24/7",
+              title: "Servicios",
               items: [
                 { label: "Paquete Esencial (desde 20 €)", href: "#servicios" },
                 { label: "Paquete Estándar (desde 50 €)", href: "#servicios" },
@@ -131,19 +175,21 @@ function LayoutContent() {
               ],
             },
             {
-              title: "Zonas Gran Canaria",
+              title: "Zonas Principales",
               items: [
-                { label: "Las Palmas de Gran Canaria", href: "#zonas" },
-                { label: "Maspalomas / S. Bartolomé", href: "#zonas" },
-                { label: "Telde & Jinámar", href: "#zonas" },
+                { label: "Maspalomas / Meloneras", href: "#zonas" },
+                { label: "Playa del Inglés", href: "#zonas" },
                 { label: "Mogán & Puerto Rico", href: "#zonas" },
-                { label: "Arucas, Gáldar & Vecindario", href: "#zonas" }
+                { label: "Las Palmas de Gran Canaria", href: "#zonas" },
+                { label: "Telde, Arucas & Vecindario", href: "#zonas" }
               ],
             },
             {
-              title: "Contacto Directo",
+              title: "Contacto & Redes",
               items: [
                 { label: "WhatsApp: +34 656 474 532", href: "https://wa.me/34656474532" },
+                { label: "Instagram: @lava2gc", href: "https://www.instagram.com/lava2gc" },
+                { label: "TikTok: @lava2gc", href: "https://www.tiktok.com/@lava2gc" },
                 { label: "Email: matteoronsies@gmail.com", href: "mailto:matteoronsies@gmail.com" },
                 { label: "Pago en efectivo o Bizum", href: "#contacto" }
               ],
@@ -191,13 +237,13 @@ function LayoutContent() {
                 • <strong>Responsable:</strong> Lava2GC · Email: info@lava2.org · Teléfono: +34 656 474 532.
               </p>
               <p>
-                • <strong>Finalidad:</strong> Gestión y confirmación de citas de lavado a domicilio 24/7 vía WhatsApp o formulario web.
+                • <strong>Finalidad:</strong> Gestión y confirmación de citas de lavado a domicilio vía WhatsApp o formulario web.
               </p>
               <p>
                 • <strong>Cookies:</strong> Utilizadas exclusivamente para conservar las preferencias de idioma y funcionamiento técnico de la aplicación web sin rastreo invasivo.
               </p>
               <p>
-                © 2026 Lava2GC · 24/7 en toda Gran Canaria.
+                © 2026 Lava2GC · Gran Canaria.
               </p>
             </div>
           </div>

@@ -48,7 +48,7 @@ export default function StepBooking(): React.JSX.Element {
       `➕ *Extras:* ${extrasList.length > 0 ? extrasList.join(', ') : 'Ninguno'}\n` +
       `📅 *Fecha preferida:* ${date}\n` +
       `⏰ *Hora preferida:* ${time}\n` +
-      `💰 *Precio estimado:* desde ${estimatedTotal} € (más desplazamiento desde 5 €)\n\n` +
+      `💰 *Total estimado:* desde ${estimatedTotal} € (incluye desplazamiento desde 5 €; precio final confirmado por WhatsApp)\n\n` +
       `Hola LAVA2, quisiera confirmar disponibilidad para esta solicitud.`
     );
 
@@ -248,13 +248,13 @@ export default function StepBooking(): React.JSX.Element {
               </div>
 
               <div className="p-3 bg-muted/40 border border-border/60 rounded-md font-mono text-xs text-muted-foreground leading-relaxed space-y-2 mb-4">
-                <p>
+                <p className="font-semibold text-emerald-400">
                   {language === 'en'
-                    ? "Plus travel from €5, depending on the area. The final price is confirmed on WhatsApp."
-                    : "Más desplazamiento desde 5 €, según la zona. El precio final se confirma por WhatsApp."}
+                    ? `Total estimated from €${estimatedTotal} (includes travel from €5; final price confirmed on WhatsApp)`
+                    : `Total estimado desde ${estimatedTotal} € (incluye desplazamiento desde 5 €; precio final confirmado por WhatsApp)`}
                 </p>
-                <div className="pt-2 border-t border-border/40 flex justify-between font-semibold text-foreground/90">
-                  <span>Desplazamiento:</span>
+                <div className="pt-2 border-t border-border/40 flex justify-between text-foreground/90">
+                  <span>Desplazamiento mínimo:</span>
                   <span className="text-emerald-400">desde 5 €</span>
                 </div>
               </div>

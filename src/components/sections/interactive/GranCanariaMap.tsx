@@ -10,16 +10,16 @@ interface Zone {
 }
 
 const ZONES: Zone[] = [
-  { name: "Las Palmas de Gran Canaria", lat: 28.1235, lng: -15.4363, desc: "Servicio 24/7 en toda la capital, Vegueta, Puerto-Canteras, Mesa y López." },
-  { name: "Maspalomas / San Bartolomé de Tirajana", lat: 27.7606, lng: -15.5860, desc: "Servicio 24/7 en Playa del Inglés, Maspalomas, Meloneras y San Agustín." },
-  { name: "Telde", lat: 27.9946, lng: -15.4172, desc: "Atención inmediata 24h en San Gregorio, Jinámar, Melenara y La Garita." },
-  { name: "Mogán / Puerto Rico", lat: 27.8173, lng: -15.7265, desc: "Servicio a domicilio 24/7 en Arguineguín, Puerto Rico, Amadores y Mogán." },
-  { name: "Santa Lucía de Tirajana / Vecindario", lat: 27.8711, lng: -15.4746, desc: "Lavado rápido en Vecindario, Doctoral y Pozo Izquierdo 24/7." },
-  { name: "Arucas", lat: 28.1172, lng: -15.5230, desc: "Atención 24h en Arucas centro, Bañaderos y Santidad." },
+  { name: "Maspalomas / San Bartolomé de Tirajana", lat: 27.7606, lng: -15.5860, desc: "Zona principal de atención prioritaria: Playa del Inglés, Maspalomas, Meloneras y San Agustín." },
+  { name: "Mogán / Puerto Rico", lat: 27.8173, lng: -15.7265, desc: "Zona principal de atención prioritaria: Arguineguín, Puerto Rico, Amadores y Mogán." },
+  { name: "Las Palmas de Gran Canaria", lat: 28.1235, lng: -15.4363, desc: "Servicio a domicilio en toda la capital, Vegueta, Puerto-Canteras, Mesa y López." },
+  { name: "Telde", lat: 27.9946, lng: -15.4172, desc: "Atención a domicilio en San Gregorio, Jinámar, Melenara y La Garita." },
+  { name: "Santa Lucía de Tirajana / Vecindario", lat: 27.8711, lng: -15.4746, desc: "Servicio en Vecindario, Doctoral y Pozo Izquierdo." },
+  { name: "Arucas", lat: 28.1172, lng: -15.5230, desc: "Atención en Arucas centro, Bañaderos y Santidad." },
   { name: "Gáldar", lat: 28.1444, lng: -15.6558, desc: "Servicio a domicilio en Gáldar, Sardina del Norte y Barrial." },
-  { name: "Agüimes", lat: 27.9056, lng: -15.4452, desc: "Servicio 24/7 en Agüimes pueblo, Arinaga y Cruce de Arinaga." },
+  { name: "Agüimes", lat: 27.9056, lng: -15.4452, desc: "Servicio a domicilio en Agüimes pueblo, Arinaga y Cruce de Arinaga." },
   { name: "Santa Brígida", lat: 28.0319, lng: -15.5003, desc: "Detallado a domicilio en Villa de Santa Brígida y Tafira." },
-  { name: "Teror", lat: 28.0583, lng: -15.5481, desc: "Servicio móvil 24h en Teror y alrededores." }
+  { name: "Teror", lat: 28.0583, lng: -15.5481, desc: "Servicio móvil en Teror y alrededores." }
 ];
 
 interface LeafletInstance {
@@ -110,7 +110,7 @@ export default function GranCanariaMap(): React.JSX.Element {
         marker.bindPopup(`
           <div style="text-align: center; font-family: sans-serif; padding: 4px;">
             <strong style="color: #106EFB; font-size: 14px;">${zone.name}</strong>
-            <p style="margin: 4px 0; font-size: 12px; color: #333;">🟢 Disponible 24/7</p>
+            <p style="margin: 4px 0; font-size: 12px; color: #333;">🟢 Reserva por WhatsApp</p>
             <a href="https://wa.me/34656474532?text=Hola%20LAVA2,%20quiero%20reservar%20un%20lavado%20a%20domicilio%20en%20${encodeURIComponent(zone.name)}" 
                target="_blank" 
                style="display: inline-block; background: #106EFB; color: white; padding: 4px 10px; border-radius: 4px; text-decoration: none; font-size: 11px; font-weight: bold; margin-top: 4px;">
@@ -145,12 +145,12 @@ export default function GranCanariaMap(): React.JSX.Element {
 
     if (matched) {
       setSelectedZone(matched);
-      setSearchResult(`¡Llegamos a ${matched.name}! Servicio disponible 24 horas, 7 días.`);
+      setSearchResult(`¡Llegamos a ${matched.name}! Servicio disponible con reserva previa por WhatsApp.`);
       if (mapInstanceRef.current) {
         mapInstanceRef.current.setView([matched.lat, matched.lng], 13);
       }
     } else {
-      setSearchResult(`¡Sí! Cobertura 100% confirmada en "${searchQuery}" y en toda Gran Canaria 24/7.`);
+      setSearchResult(`¡Sí! Cobertura confirmada en "${searchQuery}" y en toda Gran Canaria. Reserva por WhatsApp.`);
     }
   };
 
@@ -161,7 +161,7 @@ export default function GranCanariaMap(): React.JSX.Element {
         (position) => {
           setIsLocating(false);
           const { latitude, longitude } = position.coords;
-          setSearchResult(`Ubicación detectada (Lat: ${latitude.toFixed(2)}, Lng: ${longitude.toFixed(2)}). ¡Llegamos a tu dirección 24/7!`);
+          setSearchResult(`Ubicación detectada (Lat: ${latitude.toFixed(2)}, Lng: ${longitude.toFixed(2)}). ¡Cubrimos tu dirección! Reserva por WhatsApp.`);
           if (mapInstanceRef.current) {
             mapInstanceRef.current.setView([latitude, longitude], 13);
             const globalWindow = window as unknown as Record<string, unknown>;
@@ -174,19 +174,19 @@ export default function GranCanariaMap(): React.JSX.Element {
                 };
               };
               L.marker([latitude, longitude]).addTo(mapInstanceRef.current)
-                .bindPopup('<b>Tu Ubicación</b><br>🟢 Cobertura LAVA2 24/7 Activa')
+                .bindPopup('<b>Tu Ubicación</b><br>🟢 Cobertura LAVA2 Activa')
                 .openPopup();
             }
           }
         },
         () => {
           setIsLocating(false);
-          setSearchResult("No se pudo obtener la ubicación exacta, pero recuerda que cubrimos toda la isla de Gran Canaria 24/7.");
+          setSearchResult("No se pudo obtener la ubicación exacta, pero recuerda que cubrimos toda la isla de Gran Canaria con reserva previa.");
         }
       );
     } else {
       setIsLocating(false);
-      setSearchResult("Servicio 24/7 activo en toda la isla de Gran Canaria.");
+      setSearchResult("Servicio activo en toda la isla de Gran Canaria con reserva por WhatsApp.");
     }
   };
 
@@ -279,7 +279,7 @@ export default function GranCanariaMap(): React.JSX.Element {
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
                 </span>
-                <span>Servicio Móvil 24/7 Disponible</span>
+                <span>Servicio Móvil · Reserva por WhatsApp</span>
               </div>
 
               <p className="text-[length:var(--text-body)] text-muted-foreground leading-relaxed mb-6">
@@ -293,7 +293,7 @@ export default function GranCanariaMap(): React.JSX.Element {
                 </div>
                 <div className="flex items-center gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-primary-cta shrink-0" />
-                  <span>Llegada estimada en 30-60 minutos</span>
+                  <span>Llegada según zona y disponibilidad</span>
                 </div>
                 <div className="flex items-center gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-primary-cta shrink-0" />

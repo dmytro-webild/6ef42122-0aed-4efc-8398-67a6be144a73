@@ -14,7 +14,7 @@ const FAQ_ITEMS: FaqItem[] = [
   },
   {
     question: "¿Cuándo estáis disponibles?",
-    answer: "Estamos disponibles las 24 horas del día, los 7 días de la semana (24/7), incluidos domingos y festivos."
+    answer: "Puedes reservar fácilmente a través de WhatsApp. La llegada y atención se realiza según la zona y la disponibilidad."
   },
   {
     question: "¿Cuánto dura el servicio?",
@@ -124,7 +124,7 @@ export default function FaqSection(): React.JSX.Element {
             className="bg-emerald-500 hover:bg-emerald-600 text-white px-6 py-3 rounded-full text-sm font-bold inline-flex items-center gap-2 cursor-pointer shadow-lg transition-transform hover:scale-105"
           >
             <MessageCircle className="w-4 h-4 fill-white text-emerald-500" />
-            <span>Consultar por WhatsApp 24/7</span>
+            <span>Consultar por WhatsApp</span>
           </a>
         </div>
 

@@ -42,7 +42,7 @@ export default function LoyaltySection(): React.JSX.Element {
             <div className="flex justify-between items-start mb-8">
               <div>
                 <span className="text-xs uppercase font-bold text-emerald-400 tracking-wider">Tarjeta de Cliente VIP</span>
-                <h3 className="text-2xl md:text-3xl font-black text-white">LAVA2 24/7</h3>
+                <h3 className="text-2xl md:text-3xl font-black text-white">LAVA2</h3>
                 <p className="text-xs text-gray-400 mt-1">Gran Canaria • Mobile Detailing</p>
               </div>
               <div className="px-3 py-1 bg-emerald-500/20 text-emerald-300 rounded-full text-xs font-bold border border-emerald-500/40 flex items-center gap-1.5">
