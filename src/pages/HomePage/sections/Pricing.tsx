@@ -14,7 +14,7 @@ export default function PricingSection(): React.JSX.Element {
             {
               tag: "Esencial",
               price: "desde 20 €",
-              description: "Lavado exterior a mano y llantas.",
+              description: "Lavado exterior y llantas.",
               features: [
                 "Lavado exterior a mano",
                 "Llantas",

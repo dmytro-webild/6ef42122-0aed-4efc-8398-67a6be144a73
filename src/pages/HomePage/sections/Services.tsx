@@ -112,7 +112,7 @@ export default function ServicesSection(): React.JSX.Element {
             <div>
               <h3 className="text-2xl md:text-3xl font-bold text-white mb-2">Esencial</h3>
               <div className="flex items-baseline gap-1 my-3">
-                <span className="text-sm text-gray-400">desde / from</span>
+                <span className="text-sm text-gray-400">desde</span>
                 <span className="text-4xl md:text-5xl font-black text-white">20 €</span>
               </div>
               <p className="text-xs font-semibold text-emerald-400 mb-4 uppercase tracking-wider">
@@ -159,7 +159,7 @@ export default function ServicesSection(): React.JSX.Element {
             <div>
               <h3 className="text-2xl md:text-3xl font-bold text-white mb-2 mt-2">Estándar</h3>
               <div className="flex items-baseline gap-1 my-3">
-                <span className="text-sm text-gray-400">desde / from</span>
+                <span className="text-sm text-gray-400">desde</span>
                 <span className="text-4xl md:text-5xl font-black text-emerald-400">50 €</span>
               </div>
               <p className="text-xs font-semibold text-emerald-400 mb-4 uppercase tracking-wider">
@@ -210,7 +210,7 @@ export default function ServicesSection(): React.JSX.Element {
             <div>
               <h3 className="text-2xl md:text-3xl font-bold text-white mb-2">Completo</h3>
               <div className="flex items-baseline gap-1 my-3">
-                <span className="text-sm text-gray-400">desde / from</span>
+                <span className="text-sm text-gray-400">desde</span>
                 <span className="text-4xl md:text-5xl font-black text-white">60 €</span>
               </div>
               <p className="text-xs font-semibold text-emerald-400 mb-4 uppercase tracking-wider">
