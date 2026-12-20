@@ -197,7 +197,7 @@ function LayoutContent() {
           ]}
           copyright="© 2026 LAVA2. Todos los derechos reservados."
           links={[
-            { label: "Política de Privacidad", href: "#privacy" }
+            { label: "Política de Privacidad", onClick: () => setModalType('privacy') }
           ]}
         />
       </SectionErrorBoundary>
@@ -230,21 +230,16 @@ function LayoutContent() {
             </div>
 
             <div className="space-y-4 text-sm text-accent leading-relaxed">
-              <p>
-                <strong>Lava2GC (lava2.org)</strong> garantiza la máxima transparencia y protección de datos en la prestación del servicio de lavado y detallado de vehículos a domicilio en la isla de Gran Canaria.
-              </p>
-              <p>
-                • <strong>Responsable:</strong> Lava2GC · Email: info@lava2.org · Teléfono: +34 656 474 532.
-              </p>
-              <p>
-                • <strong>Finalidad:</strong> Gestión y confirmación de citas de lavado a domicilio vía WhatsApp o formulario web.
-              </p>
-              <p>
-                • <strong>Cookies:</strong> Utilizadas exclusivamente para conservar las preferencias de idioma y funcionamiento técnico de la aplicación web sin rastreo invasivo.
-              </p>
-              <p>
-                © 2026 Lava2GC · Gran Canaria.
-              </p>
+              {modalType === 'privacy' && (
+                <>
+                  <p>
+                    Los datos del formulario se envían solo por WhatsApp y no se guardan en el sitio.
+                  </p>
+                  <p className="text-xs text-muted-foreground pt-2 border-t border-white/10">
+                    © 2026 LAVA2 · Gran Canaria.
+                  </p>
+                </>
+              )}
             </div>
           </div>
         </div>
